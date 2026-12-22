@@ -239,7 +239,34 @@
                 </div>
             </div>
 
-            <!-- 2. Bazal Metabolizma Hızı (BMH) -->
+            <!-- 2. Hedef Kilo Seçimi (Dinamik Min-Max Aralığı) -->
+            <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <label for="targetWeight" class="text-base font-bold text-slate-900 flex items-center gap-2">
+                            <i data-lucide="target" class="w-5 h-5 text-brand-600"></i>
+                            Hedef kilonuzu seçin
+                        </label>
+                        <p class="text-sm text-slate-500 mt-1">
+                            Boyunuza göre ideal aralık: 
+                            <span id="targetRangeText" class="font-semibold text-slate-800">0.0 kg - 0.0 kg</span>
+                        </p>
+                    </div>
+                    <div class="flex flex-col items-start sm:items-end gap-1.5">
+                        <div class="relative w-full sm:w-44">
+                            <input type="number" id="targetWeight" name="targetWeight" step="0.1" placeholder="Örn: 65.0"
+                                class="w-full pl-4 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all text-slate-900 font-semibold">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-medium text-slate-400">kg</span>
+                        </div>
+                        <p id="targetWeightFeedback" class="hidden text-xs font-medium text-red-600 flex items-center gap-1">
+                            <i data-lucide="alert-circle" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span id="targetWeightFeedbackText"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Bazal Metabolizma Hızı (BMH) -->
             <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                     <div>
@@ -284,6 +311,13 @@
         const resultsSection = document.getElementById('resultsSection');
         const errorBox = document.getElementById('errorBox');
         const errorText = document.getElementById('errorText');
+        const targetWeightInput = document.getElementById('targetWeight');
+        const targetWeightFeedback = document.getElementById('targetWeightFeedback');
+        const targetWeightFeedbackText = document.getElementById('targetWeightFeedbackText');
+
+        // Dinamik ideal kilo sınırları
+        let currentMinIdeal = 0;
+        let currentMaxIdeal = 0;
 
         // Form gönderildiğinde
         calcForm.addEventListener('submit', function(e) {
@@ -376,6 +410,16 @@
             const percent = ((clampedBmi - 15) / (35 - 15)) * 100;
             document.getElementById('bmiPointer').style.left = `${percent}%`;
 
+            // Hedef kilo aralığını dinamik olarak güncelle
+            currentMinIdeal = Number(minW.toFixed(1));
+            currentMaxIdeal = Number(maxW.toFixed(1));
+            targetWeightInput.min = currentMinIdeal;
+            targetWeightInput.max = currentMaxIdeal;
+            targetWeightInput.placeholder = `${currentMinIdeal} - ${currentMaxIdeal}`;
+            targetWeightInput.value = '';
+            document.getElementById('targetRangeText').textContent = `${currentMinIdeal} kg - ${currentMaxIdeal} kg`;
+            hideTargetFeedback();
+
             // BMH Değerleri
             document.getElementById('bmrValue').textContent = Math.round(bmr).toLocaleString('tr-TR');
             document.getElementById('formulaPreview').textContent = formulaText;
@@ -383,6 +427,36 @@
             // Sonuç bölümünü göster ve oraya kaydır
             resultsSection.classList.remove('hidden');
             resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // Hedef kilo girişi doğrulaması
+        targetWeightInput.addEventListener('input', function() {
+            const rawVal = targetWeightInput.value.trim();
+            if (rawVal === '') {
+                hideTargetFeedback();
+                return;
+            }
+            const val = parseFloat(rawVal);
+            if (isNaN(val)) {
+                showTargetFeedback('Lütfen geçerli bir sayı giriniz.');
+            } else if (val < currentMinIdeal || val > currentMaxIdeal) {
+                showTargetFeedback(`Lütfen ${currentMinIdeal} kg ile ${currentMaxIdeal} kg arasında bir değer girin.`);
+            } else {
+                hideTargetFeedback();
+            }
+        });
+
+        function showTargetFeedback(msg) {
+            targetWeightFeedbackText.textContent = msg;
+            targetWeightFeedback.classList.remove('hidden');
+            targetWeightInput.classList.remove('border-slate-200', 'focus:ring-brand-500', 'focus:border-brand-500');
+            targetWeightInput.classList.add('border-red-400', 'focus:ring-red-500', 'focus:border-red-500');
+        }
+
+        function hideTargetFeedback() {
+            targetWeightFeedback.classList.add('hidden');
+            targetWeightInput.classList.remove('border-red-400', 'focus:ring-red-500', 'focus:border-red-500');
+            targetWeightInput.classList.add('border-slate-200', 'focus:ring-brand-500', 'focus:border-brand-500');
         }
 
         function showError(msg) {
@@ -398,6 +472,8 @@
         function resetForm() {
             calcForm.reset();
             resultsSection.classList.add('hidden');
+            targetWeightInput.value = '';
+            hideTargetFeedback();
             hideError();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
