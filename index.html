@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>İdeal Kiloya Gelmek İçin Diyet ve Egzersiz Programı</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            800: '#166534',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Yumuşak geçişler ve kaydırma çubuğu */
+        html { scroll-behavior: smooth; }
+        .fade-in {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Radyo butonları için özel stil */
+        input[type="radio"]:checked + label {
+            border-color: #16a34a;
+            background-color: #f0fdf4;
+            color: #15803d;
+            box-shadow: 0 0 0 1px #16a34a;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+    <!-- Üst Bilgi Çubuğu (Header) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-10">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="bg-brand-600 text-white p-2 rounded-xl shadow-sm">
+                    <i data-lucide="activity" class="w-5 h-5"></i>
+                </div>
+                <span class="font-bold text-lg tracking-tight text-slate-900">İdealKilo<span class="text-brand-600">Asistan</span></span>
+            </div>
+            <div class="text-xs sm:text-sm font-medium text-slate-500 bg-slate-100 px-3 py-1.5 rounded-full">
+                1. Adım: Analiz
+            </div>
+        </div>
+    </header>
+
+    <!-- Ana İçerik -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+        
+        <!-- Başlık Alanı -->
+        <div class="text-center mb-8 sm:mb-10">
+            <h1 class="text-2xl sm:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
+                İdeal Kiloya Gelmek İçin <br class="hidden sm:inline" />
+                <span class="text-brand-600">Diyet ve Egzersiz Programı</span>
+            </h1>
+            <p class="text-slate-600 max-w-xl mx-auto text-sm sm:text-base">
+                Vücut kitle endeksinizi, ideal ağırlık aralığınızı ve bazal metabolizma hızınızı hesaplamak için bilgilerinizi eksiksiz doldurun.
+            </p>
+        </div>
+
+        <!-- Hata Mesajı Kutusu (alert() yerine) -->
+        <div id="errorBox" class="hidden mb-6 bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-2xl flex items-center gap-3 fade-in" role="alert">
+            <i data-lucide="alert-circle" class="w-5 h-5 shrink-0"></i>
+            <span id="errorText" class="text-sm font-medium">Lütfen tüm alanları geçerli değerlerle doldurun.</span>
+        </div>
+
+        <!-- Form Kartı: Bilgilerinizi Giriniz -->
+        <section class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden mb-8">
+            <div class="bg-slate-900 text-white px-6 py-4 flex items-center gap-2">
+                <i data-lucide="user-check" class="w-5 h-5 text-brand-500"></i>
+                <h2 class="font-semibold text-base sm:text-lg">Bilgilerinizi Giriniz</h2>
+            </div>
+            
+            <form id="calcForm" class="p-6 sm:p-8 space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    
+                    <!-- Boy (cm) -->
+                    <div>
+                        <label for="height" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Boyunuz (cm)
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="ruler" class="w-5 h-5"></i>
+                            </div>
+                            <input type="number" id="height" name="height" min="50" max="250" step="0.1" placeholder="Örn: 175" required
+                                class="w-full pl-11 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all text-slate-900 font-medium">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-medium text-slate-400">cm</span>
+                        </div>
+                    </div>
+
+                    <!-- Ağırlık (kg) -->
+                    <div>
+                        <label for="weight" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Ağırlığınız (kg)
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="scale" class="w-5 h-5"></i>
+                            </div>
+                            <input type="number" id="weight" name="weight" min="20" max="300" step="0.1" placeholder="Örn: 72" required
+                                class="w-full pl-11 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all text-slate-900 font-medium">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-medium text-slate-400">kg</span>
+                        </div>
+                    </div>
+
+                    <!-- Yaş -->
+                    <div>
+                        <label for="age" class="block text-sm font-semibold text-slate-700 mb-2">
+                            Yaşınız
+                        </label>
+                        <div class="relative">
+                            <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                                <i data-lucide="calendar" class="w-5 h-5"></i>
+                            </div>
+                            <input type="number" id="age" name="age" min="10" max="120" step="1" placeholder="Örn: 30" required
+                                class="w-full pl-11 pr-12 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition-all text-slate-900 font-medium">
+                            <span class="absolute inset-y-0 right-0 pr-4 flex items-center text-sm font-medium text-slate-400">yıl</span>
+                        </div>
+                    </div>
+
+                    <!-- Cinsiyet (Kadın: k, Erkek: e) -->
+                    <div>
+                        <span class="block text-sm font-semibold text-slate-700 mb-2">
+                            Cinsiyetiniz
+                        </span>
+                        <div class="grid grid-cols-2 gap-3">
+                            <div>
+                                <input type="radio" id="genderK" name="gender" value="k" class="sr-only" checked>
+                                <label for="genderK" class="flex items-center justify-center gap-2 py-3 px-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer font-medium text-slate-700 hover:bg-slate-100 transition-all select-none">
+                                    <span>Kadın</span>
+                                    <span class="text-xs px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-mono">k</span>
+                                </label>
+                            </div>
+                            <div>
+                                <input type="radio" id="genderE" name="gender" value="e" class="sr-only">
+                                <label for="genderE" class="flex items-center justify-center gap-2 py-3 px-4 bg-slate-50 border border-slate-200 rounded-xl cursor-pointer font-medium text-slate-700 hover:bg-slate-100 transition-all select-none">
+                                    <span>Erkek</span>
+                                    <span class="text-xs px-1.5 py-0.5 rounded bg-slate-200 text-slate-600 font-mono">e</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hesapla Butonu -->
+                <div class="pt-2">
+                    <button type="submit" 
+                        class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold py-4 px-6 rounded-2xl shadow-lg shadow-brand-600/20 flex items-center justify-center gap-2 transition-all text-base sm:text-lg">
+                        <i data-lucide="calculator" class="w-5 h-5"></i>
+                        Hesapla
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Sonuçlar Bölümü (Başlangıçta gizli, hesaplayınca görünür) -->
+        <section id="resultsSection" class="hidden space-y-6 fade-in">
+            
+            <div class="flex items-center justify-between">
+                <h2 class="text-xl font-bold text-slate-900 flex items-center gap-2">
+                    <i data-lucide="bar-chart-3" class="w-6 h-6 text-brand-600"></i>
+                    Analiz Sonuçlarınız
+                </h2>
+                <button onclick="resetForm()" class="text-sm font-medium text-slate-500 hover:text-slate-800 flex items-center gap-1 transition-colors">
+                    <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                    Temizle
+                </button>
+            </div>
+
+            <!-- 1. Vücut Kitle İndeksi (VKİ) ve Min/Max Değerler -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                
+                <!-- Ana VKİ Kartı -->
+                <div class="lg:col-span-1 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Vücut Kitle İndeksi (VKİ)</span>
+                        <div class="mt-3 flex items-baseline gap-2">
+                            <span id="bmiValue" class="text-5xl font-extrabold text-slate-900">0.0</span>
+                            <span class="text-sm font-medium text-slate-400">kg/m²</span>
+                        </div>
+                        <div class="mt-3">
+                            <span id="bmiBadge" class="inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold bg-slate-100 text-slate-700">
+                                -
+                            </span>
+                        </div>
+                    </div>
+                    <p id="bmiMessage" class="mt-4 text-sm text-slate-600 leading-relaxed">
+                        -
+                    </p>
+                </div>
+
+                <!-- Minimum ve Maksimum VKİ / İdeal Ağırlık Kartı -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-6 shadow-sm border border-slate-200 flex flex-col justify-center">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-slate-400 mb-4 flex items-center gap-2">
+                        <i data-lucide="target" class="w-4 h-4 text-brand-600"></i>
+                        Normal / İdeal Aralık Değerleri
+                    </h3>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+                        <!-- Minimum Değer -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-slate-500">Minimum VKİ</span>
+                                <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-md">18.5</span>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-xs text-slate-500 block">Min. İdeal Ağırlık</span>
+                                <span id="minIdealWeight" class="text-2xl font-bold text-slate-900">0.0 kg</span>
+                            </div>
+                        </div>
+
+                        <!-- Maksimum Değer -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <div class="flex items-center justify-between mb-1">
+                                <span class="text-xs font-semibold text-slate-500">Maksimum VKİ</span>
+                                <span class="text-xs font-bold text-brand-700 bg-brand-100 px-2 py-0.5 rounded-md">24.9</span>
+                            </div>
+                            <div class="mt-2">
+                                <span class="text-xs text-slate-500 block">Maks. İdeal Ağırlık</span>
+                                <span id="maxIdealWeight" class="text-2xl font-bold text-slate-900">0.0 kg</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Görsel VKİ Skalası -->
+                    <div class="relative pt-2 pb-1">
+                        <div class="h-3 w-full rounded-full flex overflow-hidden">
+                            <div class="bg-sky-400 h-full" style="width: 18%;" title="Zayıf (<18.5)"></div>
+                            <div class="bg-emerald-500 h-full" style="width: 32%;" title="Normal (18.5 - 24.9)"></div>
+                            <div class="bg-amber-400 h-full" style="width: 25%;" title="Fazla Kilolu (25 - 29.9)"></div>
+                            <div class="bg-rose-500 h-full" style="width: 25%;" title="Obez (30+)"></div>
+                        </div>
+                        <!-- İşaretçi -->
+                        <div id="bmiPointer" class="absolute top-0 w-4 h-4 -ml-2 bg-slate-900 border-2 border-white rounded-full shadow-md transition-all duration-700" style="left: 50%;"></div>
+                        <div class="flex justify-between text-[11px] font-medium text-slate-400 mt-2">
+                            <span>Zayıf (&lt;18.5)</span>
+                            <span class="text-emerald-600 font-semibold">Normal (18.5 - 24.9)</span>
+                            <span>Fazla (25+)</span>
+                            <span>Obez (30+)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Bazal Metabolizma Hızı (BMH) -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+                    <div>
+                        <div class="inline-flex items-center gap-1.5 text-brand-400 text-xs font-bold uppercase tracking-wider mb-2">
+                            <i data-lucide="flame" class="w-4 h-4"></i>
+                            Bazal Metabolizma Hızı (BMH)
+                        </div>
+                        <div class="flex items-baseline gap-2">
+                            <span id="bmrValue" class="text-4xl sm:text-5xl font-extrabold tracking-tight">0</span>
+                            <span class="text-slate-300 font-medium text-lg">kcal / gün</span>
+                        </div>
+                        <p class="mt-3 text-slate-300 text-sm max-w-xl leading-relaxed">
+                            Vücudunuzun tamamen dinlenme halindeyken (uyurken, nefes alırken, organlarınız çalışırken) günlük harcadığı minimum enerji miktarıdır.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/10 rounded-2xl p-4 sm:min-w-[240px]">
+                        <span class="text-xs text-slate-300 font-medium block mb-1">Kullanılan Formül (Mifflin-St Jeor)</span>
+                        <code id="formulaPreview" class="text-xs text-brand-300 font-mono block leading-relaxed break-words">
+                            -
+                        </code>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Alt Bilgi -->
+    <footer class="bg-white border-t border-slate-200 py-6 mt-auto">
+        <div class="max-w-4xl mx-auto px-4 text-center text-xs sm:text-sm text-slate-500">
+            İdeal Kiloya Gelmek İçin Diyet ve Egzersiz Programı &bull; Hesaplamalar bilgilendirme amaçlıdır.
+        </div>
+    </footer>
+
+    <script>
+        // İkonları başlat
+        lucide.createIcons();
+
+        const calcForm = document.getElementById('calcForm');
+        const resultsSection = document.getElementById('resultsSection');
+        const errorBox = document.getElementById('errorBox');
+        const errorText = document.getElementById('errorText');
+
+        // Form gönderildiğinde
+        calcForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            hideError();
+
+            // Değerleri al
+            const height = parseFloat(document.getElementById('height').value); // B197 (cm)
+            const weight = parseFloat(document.getElementById('weight').value); // B198 (kg)
+            const age = parseInt(document.getElementById('age').value, 10);     // B195 (yaş)
+            const gender = document.querySelector('input[name="gender"]:checked').value; // B196 ('k' veya 'e')
+
+            // Doğrulama
+            if (isNaN(height) || height < 50 || height > 250) {
+                showError('Lütfen 50 ile 250 cm arasında geçerli bir boy değeri giriniz.');
+                return;
+            }
+            if (isNaN(weight) || weight < 20 || weight > 300) {
+                showError('Lütfen 20 ile 300 kg arasında geçerli bir ağırlık değeri giriniz.');
+                return;
+            }
+            if (isNaN(age) || age < 10 || age > 120) {
+                showError('Lütfen 10 ile 120 arasında geçerli bir yaş değeri giriniz.');
+                return;
+            }
+
+            // 1. Vücut Kitle İndeksi (VKİ) Hesabı: ağırlık / ((boy / 100) ^ 2)
+            const heightInMeters = height / 100;
+            const bmi = weight / (heightInMeters * heightInMeters);
+
+            // Minimum ve Maksimum ideal ağırlıklar (VKİ 18.5 ve 24.9 için)
+            const minIdealWeight = 18.5 * (heightInMeters * heightInMeters);
+            const maxIdealWeight = 24.9 * (heightInMeters * heightInMeters);
+
+            // 2. Bazal Metabolizma Hızı (BMH) Hesabı - Mifflin-St Jeor
+            // Excel: =EĞER(B196="k";((10*B198)+(6,25*B197)-(5*B195)-161);((10*B198)+(6,25*B197)-(5*B195)+5))
+            let bmr = 0;
+            let formulaText = '';
+
+            if (gender === 'k') {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+                formulaText = `Kadın (k): (10×${weight}) + (6.25×${height}) - (5×${age}) - 161`;
+            } else {
+                bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+                formulaText = `Erkek (e): (10×${weight}) + (6.25×${height}) - (5×${age}) + 5`;
+            }
+
+            // Sonuçları ekrana yazdır
+            displayResults(bmi, minIdealWeight, maxIdealWeight, bmr, formulaText);
+        });
+
+        function displayResults(bmi, minW, maxW, bmr, formulaText) {
+            // VKİ Değerleri
+            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
+            document.getElementById('minIdealWeight').textContent = minW.toFixed(1) + ' kg';
+            document.getElementById('maxIdealWeight').textContent = maxW.toFixed(1) + ' kg';
+
+            // VKİ Durum Rozeti ve Mesajı
+            const badge = document.getElementById('bmiBadge');
+            const message = document.getElementById('bmiMessage');
+            
+            let statusText = '';
+            let badgeClass = '';
+            let msgText = '';
+
+            if (bmi < 18.5) {
+                statusText = 'Zayıf';
+                badgeClass = 'bg-sky-100 text-sky-700';
+                msgText = `Boyunuza göre ağırlığınız idealin altında. Sağlıklı bir şekilde kilo almanız önerilir.`;
+            } else if (bmi < 25) {
+                statusText = 'Normal / İdeal';
+                badgeClass = 'bg-emerald-100 text-emerald-700';
+                msgText = `Harika! Boyunuza göre ideal kilo aralığındasınız. Bu dengeyi korumaya devam edin.`;
+            } else if (bmi < 30) {
+                statusText = 'Fazla Kilolu';
+                badgeClass = 'bg-amber-100 text-amber-700';
+                msgText = `İdeal aralığın biraz üzerindesiniz. Dengeli diyet ve egzersizle ideal kilonuza ulaşabilirsiniz.`;
+            } else {
+                statusText = 'Obezite';
+                badgeClass = 'bg-rose-100 text-rose-700';
+                msgText = `Sağlığınız için kilo vermeniz önemlidir. Bir uzman eşliğinde program oluşturmanız önerilir.`;
+            }
+
+            badge.textContent = statusText;
+            badge.className = `inline-flex items-center px-3 py-1 rounded-full text-sm font-semibold ${badgeClass}`;
+            message.textContent = msgText;
+
+            // Skala işaretçisi pozisyonu (15 ile 35 arası %0-%100 olarak ölçeklenir)
+            const clampedBmi = Math.max(15, Math.min(35, bmi));
+            const percent = ((clampedBmi - 15) / (35 - 15)) * 100;
+            document.getElementById('bmiPointer').style.left = `${percent}%`;
+
+            // BMH Değerleri
+            document.getElementById('bmrValue').textContent = Math.round(bmr).toLocaleString('tr-TR');
+            document.getElementById('formulaPreview').textContent = formulaText;
+
+            // Sonuç bölümünü göster ve oraya kaydır
+            resultsSection.classList.remove('hidden');
+            resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function showError(msg) {
+            errorText.textContent = msg;
+            errorBox.classList.remove('hidden');
+            errorBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function hideError() {
+            errorBox.classList.add('hidden');
+        }
+
+        function resetForm() {
+            calcForm.reset();
+            resultsSection.classList.add('hidden');
+            hideError();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
