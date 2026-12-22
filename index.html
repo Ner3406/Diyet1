@@ -584,10 +584,10 @@
             }
 
             const val = parseFloat(raw);
-            if (isNaN(val) || val < state.minIdeal || val > state.maxIdeal) {
+            if (isNaN(val) || val <= 0) {
                 state.targetWeight = null;
                 state.targetValid = false;
-                fb.textContent = `Uyarı: ${state.minIdeal.toFixed(1)} kg - ${state.maxIdeal.toFixed(1)} kg aralığında bir hedef kilo giriniz.`;
+                fb.textContent = 'Lütfen geçerli bir hedef kilo giriniz.';
                 fb.className = 'text-[11px] font-medium text-rose-600';
                 fb.classList.remove('hidden');
                 btn.disabled = true;
@@ -597,8 +597,14 @@
                 state.targetValid = true;
                 state.tab2Unlocked = true;
                 tab2.disabled = false;
-                fb.textContent = `Uygun! Hedef kilo (${val.toFixed(1)} kg) ideal aralıkta.`;
-                fb.className = 'text-[11px] font-medium text-emerald-600';
+
+                if (val < state.minIdeal || val > state.maxIdeal) {
+                    fb.textContent = `Uyarı: Sınır dışı seçim! İdeal aralık ${state.minIdeal.toFixed(1)} kg - ${state.maxIdeal.toFixed(1)} kg arasıdır, ancak yine de devam edebilirsiniz.`;
+                    fb.className = 'text-[11px] font-medium text-amber-600';
+                } else {
+                    fb.textContent = `Uygun! Hedef kilo (${val.toFixed(1)} kg) ideal aralıkta.`;
+                    fb.className = 'text-[11px] font-medium text-emerald-600';
+                }
                 fb.classList.remove('hidden');
                 btn.disabled = false;
                 btn.className = 'w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white cursor-pointer font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-sm';
