@@ -3,786 +3,547 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hedef Kiloya Gelmek İçin Diyet ve Egzersiz Programı</title>
+    <title>Hedefini Belirle - Diyet ve Egzersiz Programını Uygula</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <script>
         tailwind.config = {
             theme: {
                 extend: {
-                    fontFamily: { sans: ['Inter', 'sans-serif'] },
-                    colors: {
-                        brand: {
-                            50: '#f0fdf4',
-                            100: '#dcfce7',
-                            500: '#22c55e',
-                            600: '#16a34a',
-                            700: '#15803d',
-                        }
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     }
                 }
             }
         }
     </script>
     <style>
-        body { font-family: 'Inter', sans-serif; }
-        input[type="radio"]:checked + label {
-            border-color: #16a34a;
-            background-color: #f0fdf4;
-            color: #15803d;
-            box-shadow: 0 0 0 1px #16a34a;
+        /* Number input oklarını gizle */
+        input[type=number]::-webkit-inner-spin-button,
+        input[type=number]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
         }
-        .table-input {
-            width: 100%;
-            text-align: center;
-            background-color: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 0.375rem;
-            padding: 0.15rem 0.25rem;
-            font-size: 0.75rem;
-            font-weight: 600;
-            color: #0f172a;
-        }
-        .table-input:focus {
-            outline: none;
-            border-color: #16a34a;
-            box-shadow: 0 0 0 1px #16a34a;
-            background-color: #ffffff;
+        input[type=number] {
+            -moz-appearance: textfield;
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+<body class="min-h-screen bg-gradient-to-br from-slate-900 via-indigo-950 to-teal-900 text-slate-800 antialiased py-6 px-3 sm:px-6 flex flex-col items-center justify-start">
 
-    <!-- Üst Başlık ve 1 / 2 Sekmeleri -->
-    <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
-        <div class="max-w-6xl mx-auto px-3 h-12 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2 min-w-0">
-                <div class="bg-brand-600 text-white p-1 rounded-md shrink-0">
-                    <i data-lucide="activity" class="w-4 h-4"></i>
+    <!-- Ana Kart Kapsayıcı -->
+    <div class="w-full max-w-2xl bg-white/95 backdrop-blur-xl rounded-3xl shadow-2xl shadow-black/30 overflow-hidden border border-white/40">
+
+        <!-- Üst Başlık (Header) -->
+        <header class="bg-gradient-to-r from-indigo-700 via-blue-700 to-teal-600 px-6 py-6 text-center text-white relative overflow-hidden">
+            <div class="absolute -top-10 -right-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
+            <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-teal-300/20 rounded-full blur-2xl"></div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight drop-shadow-sm relative z-10">
+                Hedefini Belirle
+            </h1>
+            <p class="text-sm sm:text-base font-medium text-amber-200 mt-1 relative z-10">
+                Diyet ve Egzersiz Programını Uygula
+            </p>
+        </header>
+
+        <!-- ADIM 1: Birebir Taslak Sıralı Form & Sonuç Ekranı -->
+        <main id="step-1" class="p-4 sm:p-6 space-y-4">
+
+            <!-- BÖLÜM 1: Bilgilerinizi giriniz -->
+            <section class="rounded-2xl border border-indigo-100 bg-slate-50/70 overflow-hidden shadow-sm">
+                <div class="bg-indigo-900 text-white px-4 py-2.5 text-sm font-bold tracking-wide flex items-center gap-2">
+                    <i class="fa-solid fa-user-pen text-amber-300"></i>
+                    <span>Bilgilerinizi giriniz:</span>
                 </div>
-                <h1 class="font-bold text-xs sm:text-base tracking-tight text-slate-900 truncate">
-                    Hedef Kiloya Gelmek İçin <span class="text-brand-600">Diyet ve Egzersiz Programı</span>
-                </h1>
-            </div>
-
-            <div class="flex items-center gap-1.5 shrink-0">
-                <nav class="flex bg-slate-100 p-0.5 rounded-lg border border-slate-200" aria-label="Sayfalar">
-                    <button type="button" id="tab1" onclick="switchTab(1)"
-                        class="px-3 py-1 rounded-md text-xs font-bold bg-white text-brand-700 shadow-sm transition-all">
-                        1
-                    </button>
-                    <button type="button" id="tab2" onclick="switchTab(2)" disabled
-                        class="px-3 py-1 rounded-md text-xs font-bold text-slate-400 cursor-not-allowed transition-all">
-                        2
-                    </button>
-                </nav>
-                <button type="button" onclick="resetForm()" class="text-[11px] font-medium text-slate-500 hover:text-slate-900 bg-slate-100 hover:bg-slate-200 px-2 py-1.5 rounded-md flex items-center gap-1 transition-colors">
-                    <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                    Temizle
-                </button>
-            </div>
-        </div>
-    </header>
-
-    <main class="flex-grow max-w-6xl w-full mx-auto px-3 py-3 space-y-3">
-
-        <!-- Hata Mesaj Kutusu -->
-        <div id="errorBox" class="hidden bg-red-50 border border-red-200 text-red-700 px-3 py-2 rounded-lg text-xs font-medium flex items-center gap-2">
-            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
-            <span id="errorText"></span>
-        </div>
-
-        <!-- SAYFA 1: Bilgi Girişi, VKİ, BMH ve Hedef Kilo -->
-        <div id="page1" class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-            <!-- Boş Bilgi Girişi -->
-            <section class="lg:col-span-5 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-                <div class="bg-slate-900 text-white px-3 py-2 flex items-center gap-1.5">
-                    <i data-lucide="user-check" class="w-3.5 h-3.5 text-brand-500"></i>
-                    <h2 class="font-semibold text-xs sm:text-sm">1. Bilgilerinizi Giriniz</h2>
-                </div>
-                <form id="calcForm" class="p-3 space-y-2.5 flex-grow flex flex-col justify-between" novalidate>
-                    <div class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label for="height" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Boy (cm)</label>
-                            <input type="number" id="height" min="50" max="250" step="0.1" placeholder="Boy"
-                                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <label for="weight" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Ağırlık (kg)</label>
-                            <input type="number" id="weight" min="20" max="300" step="0.1" placeholder="Ağırlık"
-                                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <label for="age" class="block text-[11px] font-semibold text-slate-600 mb-0.5">Yaş</label>
-                            <input type="number" id="age" min="10" max="120" step="1" placeholder="Yaş"
-                                class="w-full px-2.5 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        </div>
-                        <div>
-                            <span class="block text-[11px] font-semibold text-slate-600 mb-0.5">Cinsiyet (k/e)</span>
-                            <div class="grid grid-cols-2 gap-1.5">
-                                <div>
-                                    <input type="radio" id="genderK" name="gender" value="k" class="sr-only">
-                                    <label for="genderK" class="flex items-center justify-center gap-1 py-1.5 px-1 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-                                        Kadın <span class="text-[10px] font-mono bg-slate-200 px-1 rounded">k</span>
-                                    </label>
-                                </div>
-                                <div>
-                                    <input type="radio" id="genderE" name="gender" value="e" class="sr-only">
-                                    <label for="genderE" class="flex items-center justify-center gap-1 py-1.5 px-1 bg-slate-50 border border-slate-200 rounded-lg cursor-pointer text-xs font-semibold text-slate-700 hover:bg-slate-100 transition-colors">
-                                        Erkek <span class="text-[10px] font-mono bg-slate-200 px-1 rounded">e</span>
-                                    </label>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <button type="submit" class="w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                        <i data-lucide="calculator" class="w-4 h-4"></i>
-                        Hesapla
-                    </button>
-                </form>
-            </section>
-
-            <!-- VKİ, Renkli Çubuk, BMH ve Hedef Kilo -->
-            <section id="resultsSection" class="hidden lg:col-span-7 bg-white rounded-xl p-3 shadow-sm border border-slate-200 space-y-2.5 flex flex-col justify-between">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="text-xs sm:text-sm font-medium text-slate-700">
-                        <span class="font-bold text-slate-900">VKİ:</span> <span id="bmiValue" class="font-bold text-slate-900">-</span>
-                        <span class="text-slate-300 mx-1.5">|</span>
-                        <span>Min: <b class="text-slate-900">18.5</b> (<span id="minIdealWeight">-</span> kg)</span>
-                        <span class="text-slate-300 mx-1.5">|</span>
-                        <span>Maks: <b class="text-slate-900">24.9</b> (<span id="maxIdealWeight">-</span> kg)</span>
-                    </div>
-                    <span id="bmiBadge" class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 text-slate-700">-</span>
-                </div>
-
-                <!-- Renkli VKİ Çubuğu (Üstünde Zayıf/Normal/Kilolu/Obez yazıları) -->
-                <div class="pt-1">
-                    <div class="flex text-[10px] sm:text-[11px] font-semibold mb-1 text-center">
-                        <span style="width:18%;" class="text-sky-600">Zayıf</span>
-                        <span style="width:32%;" class="text-emerald-600">Normal</span>
-                        <span style="width:25%;" class="text-amber-600">Kilolu</span>
-                        <span style="width:25%;" class="text-rose-600">Obez</span>
-                    </div>
-                    <div class="relative h-3 bg-slate-100 rounded-full overflow-visible flex">
-                        <div class="bg-sky-400 h-full rounded-l-full" style="width:18%;"></div>
-                        <div class="bg-emerald-500 h-full" style="width:32%;"></div>
-                        <div class="bg-amber-400 h-full" style="width:25%;"></div>
-                        <div class="bg-rose-500 h-full rounded-r-full" style="width:25%;"></div>
-                        <div id="bmiMarker" class="absolute -top-1.5 w-2 h-6 bg-slate-900 border-2 border-white rounded-full shadow-md transform -translate-x-1/2 transition-all duration-300" style="left: 50%;"></div>
-                    </div>
-                    <div class="flex justify-between text-[9px] text-slate-400 mt-1 px-0.5 font-mono">
-                        <span>15</span><span>18.5</span><span>25</span><span>30</span><span>35+</span>
-                    </div>
-                </div>
-
-                <!-- BMH (Mifflin-St Jeor) -->
-                <div class="bg-slate-900 text-white rounded-lg p-2.5 flex items-center justify-between gap-2">
-                    <div>
-                        <span class="text-[10px] uppercase tracking-wider font-bold text-brand-400 flex items-center gap-1">
-                            <i data-lucide="flame" class="w-3 h-3"></i>
-                            Bazal Metabolizma Hızı (BMH)
-                        </span>
-                        <div class="flex items-baseline gap-1 mt-0.5">
-                            <span id="bmrValue" class="text-xl sm:text-2xl font-extrabold">-</span>
-                            <span class="text-xs text-slate-300">kcal/gün</span>
-                        </div>
-                    </div>
-                    <div class="text-right">
-                        <span class="text-[10px] text-slate-400 block">Mifflin-St Jeor</span>
-                        <code id="formulaPreview" class="text-[10px] text-brand-300 font-mono block leading-tight"></code>
-                    </div>
-                </div>
-
-                <!-- Hedef Kilo Girişi (Boş) -->
-                <div class="pt-2 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                    <div>
-                        <label for="targetWeight" class="text-xs sm:text-sm font-bold text-slate-900 flex items-center gap-1">
-                            <i data-lucide="target" class="w-4 h-4 text-brand-600"></i>
-                            Hedef kilonuzu seçin
+                <div class="divide-y divide-indigo-100/80">
+                    <!-- Yaş -->
+                    <div class="grid grid-cols-12 items-center bg-white hover:bg-indigo-50/40 transition">
+                        <label for="input-yas" class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                            Yaş
                         </label>
-                        <span id="targetRangeText" class="text-[11px] text-slate-500 block">İdeal aralık hesaplanıyor...</span>
+                        <div class="col-span-5 sm:col-span-5 p-2">
+                            <input type="number" id="input-yas" min="10" max="120" oninput="calculate()"
+                                class="w-full text-center font-bold text-slate-900 bg-indigo-50/60 border border-indigo-200 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                        </div>
                     </div>
-                    <div class="relative w-28 shrink-0">
-                        <input type="number" id="targetWeight" step="0.1" placeholder="Hedef kg"
-                            class="w-full pl-2.5 pr-7 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-sm font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand-500">
-                        <span class="absolute inset-y-0 right-2 flex items-center text-[11px] text-slate-400">kg</span>
-                    </div>
-                </div>
-                <p id="targetWeightFeedback" class="hidden text-[11px] font-medium"></p>
 
-                <button type="button" id="showProgramBtn" disabled
-                    class="w-full bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all">
-                    <i data-lucide="layout-list" class="w-4 h-4"></i>
-                    Egzersiz ve Diyet Programımı Göster
-                </button>
-            </section>
-        </div>
+                    <!-- Cinsiyet (k,e) -->
+                    <div class="grid grid-cols-12 items-center bg-white hover:bg-indigo-50/40 transition">
+                        <label for="input-cinsiyet" class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                            Cinsiyet (k,e)
+                        </label>
+                        <div class="col-span-5 sm:col-span-5 p-2">
+                            <select id="input-cinsiyet" onchange="calculate()"
+                                class="w-full text-center font-bold text-slate-900 bg-indigo-50/60 border border-indigo-200 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition cursor-pointer">
+                                <option value="" selected></option>
+                                <option value="k">k (Kadın)</option>
+                                <option value="e">e (Erkek)</option>
+                            </select>
+                        </div>
+                    </div>
 
-        <!-- SAYFA 2: Özet ve Tahmin + Aktivite/MET + Diyet/Makro -->
-        <div id="page2" class="hidden space-y-3">
+                    <!-- Boy (cm) -->
+                    <div class="grid grid-cols-12 items-center bg-white hover:bg-indigo-50/40 transition">
+                        <label for="input-boy" class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                            Boy (cm)
+                        </label>
+                        <div class="col-span-5 sm:col-span-5 p-2">
+                            <input type="number" id="input-boy" min="100" max="250" oninput="calculate()"
+                                class="w-full text-center font-bold text-slate-900 bg-indigo-50/60 border border-indigo-200 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                        </div>
+                    </div>
 
-            <!-- Özet ve Tahmin: YALNIZCA Kalori açığı, Günlük verilen kilo, Haftalık verilen kilo ve Hedef süre (hafta) -->
-            <section class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                <div class="bg-brand-700 text-white px-3 py-2 flex items-center justify-between">
-                    <div class="flex items-center gap-1.5">
-                        <i data-lucide="trending-down" class="w-3.5 h-3.5"></i>
-                        <h2 class="font-semibold text-xs sm:text-sm">2. Özet ve Tahmin</h2>
-                    </div>
-                    <button type="button" onclick="switchTab(1)" class="text-[11px] bg-white/15 hover:bg-white/25 px-2 py-0.5 rounded font-medium transition-colors">
-                        ← Sayfa 1'e Dön
-                    </button>
-                </div>
-                <div class="p-3 grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
-                    <div class="bg-rose-50 rounded-lg p-2.5 border border-rose-100">
-                        <span class="text-[10px] text-rose-600 font-semibold block">Kalori Açığı</span>
-                        <span class="font-extrabold text-rose-700 text-sm sm:text-base"><span id="sumDeficit">0</span> cal/gün</span>
-                    </div>
-                    <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                        <span class="text-[10px] text-slate-500 font-semibold block">Günlük Verilen Kilo</span>
-                        <span class="font-extrabold text-slate-900 text-sm sm:text-base"><span id="sumDailyLoss">0</span> g/gün</span>
-                    </div>
-                    <div class="bg-slate-50 rounded-lg p-2.5 border border-slate-100">
-                        <span class="text-[10px] text-slate-500 font-semibold block">Haftalık Verilen Kilo</span>
-                        <span class="font-extrabold text-slate-900 text-sm sm:text-base"><span id="sumWeeklyLoss">0</span> kg/hafta</span>
-                    </div>
-                    <div class="bg-brand-50 rounded-lg p-2.5 border border-brand-200">
-                        <span class="text-[10px] text-brand-700 font-semibold block">Hedef Süre (<span id="sumDiffKg">0</span> kg)</span>
-                        <span class="font-extrabold text-brand-800 text-sm sm:text-base"><span id="sumWeeks">-</span> hafta</span>
+                    <!-- Kilo (kg) -->
+                    <div class="grid grid-cols-12 items-center bg-white hover:bg-indigo-50/40 transition">
+                        <label for="input-kilo" class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                            Kilo (kg)
+                        </label>
+                        <div class="col-span-5 sm:col-span-5 p-2">
+                            <input type="number" id="input-kilo" min="25" max="300" step="0.1" oninput="calculate()"
+                                class="w-full text-center font-bold text-slate-900 bg-indigo-50/60 border border-indigo-200 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white transition">
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <div class="grid grid-cols-1 xl:grid-cols-12 gap-3">
-                <!-- Aktivite / MET Tablosu -->
-                <section class="xl:col-span-6 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-                    <div class="bg-slate-800 text-white px-3 py-2 flex items-center justify-between">
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="footprints" class="w-3.5 h-3.5 text-brand-400"></i>
-                            <h2 class="font-semibold text-xs sm:text-sm">Aktivite ve MET Tablosu</h2>
-                        </div>
-                        <span class="text-[10px] text-slate-300">Süreler düzenlenebilir</span>
+            <!-- BÖLÜM 2: VKİ Bloğu -->
+            <section class="rounded-2xl border border-indigo-100 bg-white overflow-hidden shadow-sm">
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3.5 text-sm sm:text-base font-bold text-indigo-950 bg-indigo-50/60">
+                        Vücut Kitle İndeksiniz (VKİ)
                     </div>
-                    <div class="overflow-x-auto">
-                        <table class="w-full text-[11px] sm:text-xs text-left border-collapse">
-                            <thead class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
-                                <tr>
-                                    <th class="py-1.5 px-2">Aktivite</th>
-                                    <th class="py-1.5 px-1.5 text-center w-20">Süre</th>
-                                    <th class="py-1.5 px-1.5 text-center w-16">Günlük (sa)</th>
-                                    <th class="py-1.5 px-1.5 text-center w-14">MET</th>
-                                    <th class="py-1.5 px-2 text-right w-16">Kalori</th>
-                                </tr>
-                            </thead>
-                            <tbody class="divide-y divide-slate-100">
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Uyku (sa/gün)</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actSleep" class="table-input" step="0.25" min="0" max="24" value="8"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="daySleep">8.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">1.0</td>
-                                    <td class="py-1 px-2 text-right font-semibold" id="calSleep">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Dinlenme (sa/gün)</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actRest" class="table-input" step="0.25" min="0" max="24" value="6"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayRest">6.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">1.2</td>
-                                    <td class="py-1 px-2 text-right font-semibold" id="calRest">0</td>
-                                </tr>
-                                <tr class="bg-slate-50/70">
-                                    <td class="py-1 px-2 font-medium text-slate-600">Oturma (Oto 24'e tamaml.)</td>
-                                    <td class="py-1 px-1.5 text-center font-semibold text-slate-500" id="sitAuto">0.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="daySit">0.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">1.3</td>
-                                    <td class="py-1 px-2 text-right font-semibold" id="calSit">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Ayakta durma, Örgü (sa)</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actStand" class="table-input" step="0.25" min="0" max="24" value="2"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayStand">2.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">1.5</td>
-                                    <td class="py-1 px-2 text-right font-semibold" id="calStand">0</td>
-                                </tr>
-                                <tr class="bg-slate-100 font-bold text-slate-800 border-t border-slate-200">
-                                    <td class="py-1 px-2">Normal Toplam</td>
-                                    <td class="py-1 px-1.5 text-center">-</td>
-                                    <td class="py-1 px-1.5 text-center" id="sumNormalHrs">0.00</td>
-                                    <td class="py-1 px-1.5 text-center">-</td>
-                                    <td class="py-1 px-2 text-right" id="sumNormalTableCal">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Yürüyüş (sa/gün)*</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actWalk" class="table-input" step="0.25" min="0" max="12" value="1"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayWalk">1.00</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">2.3</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calWalk">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Ev bahçe işi (sa/gün)</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actHouse" class="table-input" step="0.1" min="0" max="12" value="0.5"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayHouse">0.50</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">3.0</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calHouse">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Ütü (sa/hafta)</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actIron" class="table-input" step="0.5" min="0" max="20" value="1"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayIron">0.14</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">3.5</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calIron">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Dambıl (dk, 3g/hf)*</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actDumbbell" class="table-input" step="5" min="0" max="120" value="5"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayDumbbell">0.04</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">3.5</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calDumbbell">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Sandalye squatı (dk, 3g/hf)*</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actSquat" class="table-input" step="5" min="0" max="120" value="5"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="daySquat">0.04</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">3.5</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calSquat">0</td>
-                                </tr>
-                                <tr>
-                                    <td class="py-1 px-2 font-medium">Diğer (dk, 3g/hf)*</td>
-                                    <td class="py-1 px-1.5"><input type="number" id="actOther" class="table-input" step="5" min="0" max="120" value="5"></td>
-                                    <td class="py-1 px-1.5 text-center text-slate-600" id="dayOther">0.04</td>
-                                    <td class="py-1 px-1.5 text-center text-slate-500">3.5</td>
-                                    <td class="py-1 px-2 text-right font-semibold text-brand-700" id="calOther">0</td>
-                                </tr>
-                                <tr class="bg-brand-50 font-bold text-brand-800 border-t border-brand-100">
-                                    <td class="py-1 px-2">Egzersiz Toplamı</td>
-                                    <td class="py-1 px-1.5 text-center">-</td>
-                                    <td class="py-1 px-1.5 text-center" id="sumExHrs">0.00</td>
-                                    <td class="py-1 px-1.5 text-center">-</td>
-                                    <td class="py-1 px-2 text-right" id="sumExTableCal">0</td>
-                                </tr>
-                                <tr class="bg-slate-900 text-white font-bold">
-                                    <td class="py-1.5 px-2">Toplam Aktivite**</td>
-                                    <td class="py-1.5 px-1.5 text-center">-</td>
-                                    <td class="py-1.5 px-1.5 text-center" id="sumAllHrs">24.00</td>
-                                    <td class="py-1.5 px-1.5 text-center">-</td>
-                                    <td class="py-1.5 px-2 text-right" id="sumAllTableCal">0</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                    <div id="out-vki" class="col-span-5 sm:col-span-5 px-4 py-3.5 text-center text-lg sm:text-xl font-extrabold text-indigo-900 bg-white">
+                        
                     </div>
-                    <p class="px-2.5 py-1.5 text-[10px] text-slate-500 bg-slate-50 border-t border-slate-100">
-                        * Haftada 3 gün yapılır. ** Süre "Oturma" aktivitesinden 24 saate tamamlanır.
-                    </p>
-                </section>
+                </div>
+                <!-- Durum Bandı -->
+                <div id="vki-banner" class="w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-slate-100 text-slate-400 border-t border-indigo-100 transition-colors duration-300 min-h-[42px] flex items-center justify-center">
+                    
+                </div>
+            </section>
 
-                <!-- Diyet ve Makro Tablosu (Otomatik Eşitleme, Butonsuz) -->
-                <section class="xl:col-span-6 bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden flex flex-col">
-                    <div class="bg-slate-800 text-white px-3 py-2 flex items-center justify-between gap-2">
-                        <div class="flex items-center gap-1.5">
-                            <i data-lucide="utensils" class="w-3.5 h-3.5 text-brand-400"></i>
-                            <h2 class="font-semibold text-xs sm:text-sm">Diyet ve Makro Tablosu</h2>
-                        </div>
-                        <span class="text-[10px] text-slate-300">İstenene otomatik eşitlenir</span>
+            <!-- BÖLÜM 3: Hedef Kilo Bloğu -->
+            <section class="rounded-2xl border border-indigo-100 bg-white overflow-hidden shadow-sm divide-y divide-indigo-100">
+                <!-- Normal Kilo Aralığınızdan -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Normal Kilo Aralığınızdan
                     </div>
-                    <div class="overflow-x-auto flex-grow">
-                        <table class="w-full text-[11px] sm:text-xs text-left border-collapse">
-                            <thead class="bg-slate-100 text-slate-600 font-semibold border-b border-slate-200">
-                                <tr>
-                                    <th class="py-1.5 px-2">Besin Grubu</th>
-                                    <th class="py-1.5 px-1 text-center w-16">Miktar (g)</th>
-                                    <th class="py-1.5 px-1 text-center">Protein (g)</th>
-                                    <th class="py-1.5 px-1 text-center">Karb. (g)</th>
-                                    <th class="py-1.5 px-1 text-center">Yağ (g)</th>
-                                    <th class="py-1.5 px-2 text-right">Enerji (kcal)</th>
-                                </tr>
-                            </thead>
-                            <tbody id="dietTableBody" class="divide-y divide-slate-100"></tbody>
-                            <tfoot class="border-t-2 border-slate-200">
-                                <tr class="bg-slate-100 font-bold text-slate-900">
-                                    <td class="py-1.5 px-2">Toplam</td>
-                                    <td class="py-1.5 px-1 text-center" id="dietSumG">0</td>
-                                    <td class="py-1.5 px-1 text-center"><span id="dietSumP">0</span><span id="diffP" class="block text-[9px] font-semibold leading-tight"></span></td>
-                                    <td class="py-1.5 px-1 text-center"><span id="dietSumK">0</span><span id="diffK" class="block text-[9px] font-semibold leading-tight"></span></td>
-                                    <td class="py-1.5 px-1 text-center"><span id="dietSumY">0</span><span id="diffY" class="block text-[9px] font-semibold leading-tight"></span></td>
-                                    <td class="py-1.5 px-2 text-right"><span id="dietSumCal">0</span><span id="diffCal" class="block text-[9px] font-semibold leading-tight"></span></td>
-                                </tr>
-                                <tr class="bg-brand-50 font-bold text-brand-800">
-                                    <td class="py-1.5 px-2">İstenen (Hedef)</td>
-                                    <td class="py-1.5 px-1 text-center">-</td>
-                                    <td class="py-1.5 px-1 text-center" id="reqP">0</td>
-                                    <td class="py-1.5 px-1 text-center" id="reqK">0</td>
-                                    <td class="py-1.5 px-1 text-center" id="reqY">0</td>
-                                    <td class="py-1.5 px-2 text-right" id="reqCal">0</td>
-                                </tr>
-                            </tfoot>
-                        </table>
+                    <div id="out-normal-aralik" class="col-span-5 sm:col-span-5 px-3 py-3 text-center text-sm sm:text-base font-bold text-teal-700 bg-teal-50/50 min-h-[48px] flex items-center justify-center">
+                        
                     </div>
-                    <div class="px-2.5 py-1.5 text-[10px] text-slate-500 bg-slate-50 border-t border-slate-100 flex flex-wrap justify-between gap-1">
-                        <span>* Bakliyat veya tahıl birbiriyle değiştirilebilir.</span>
-                        <span id="dietDiffStatus" class="font-semibold text-slate-700"></span>
+                </div>
+                <!-- Hedef Kilonuzu Seçin (kg) -->
+                <div class="grid grid-cols-12 items-center hover:bg-indigo-50/40 transition">
+                    <label for="input-hedef" class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Hedef Kilonuzu Seçin (kg)
+                    </label>
+                    <div class="col-span-5 sm:col-span-5 p-2">
+                        <input type="number" id="input-hedef" min="25" max="250" step="0.1" oninput="calculate()"
+                            class="w-full text-center font-bold text-slate-900 bg-amber-50 border border-amber-300 rounded-xl py-2 px-3 focus:outline-none focus:ring-2 focus:ring-amber-500 focus:bg-white transition">
                     </div>
-                </section>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 4: Kalori ve Süre Hesaplamaları -->
+            <section class="rounded-2xl border border-indigo-100 bg-white overflow-hidden shadow-sm divide-y divide-indigo-100">
+                <!-- Bazal Metabolizma Hızınız -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Bazal Metabolizma Hızınız (cal/gün)
+                    </div>
+                    <div id="out-bmr" class="col-span-5 sm:col-span-5 px-4 py-3 text-center text-lg sm:text-xl font-extrabold text-rose-600 bg-rose-50/60 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Günlük Hareketsiz Kalori İhtiyacınız -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Günlük Hareketsiz Kalori İhtiyacınız (cal/gün)
+                    </div>
+                    <div id="out-hareketsiz" class="col-span-5 sm:col-span-5 px-4 py-3 text-center text-lg sm:text-xl font-extrabold text-purple-600 bg-purple-50/60 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Kalori açığı -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Bazal Met. kaloriniz ile beslenmeniz halinde Kalori açığı (cal/gün)
+                    </div>
+                    <div id="out-acik" class="col-span-5 sm:col-span-5 px-4 py-3 text-right sm:text-center text-base sm:text-lg font-bold text-slate-900 bg-slate-50/70 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Günlük verilen kilo -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Günlük verilen kilo (g/gün)
+                    </div>
+                    <div id="out-gunluk-kilo" class="col-span-5 sm:col-span-5 px-4 py-3 text-right sm:text-center text-base sm:text-lg font-bold text-slate-900 bg-slate-50/70 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Haftalık verilen kilo -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Haftalık verilen kilo (kg/hafta)
+                    </div>
+                    <div id="out-haftalik-kilo" class="col-span-5 sm:col-span-5 px-4 py-3 text-right sm:text-center text-base sm:text-lg font-bold text-slate-900 bg-slate-50/70 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Hedefe ulaşma süresi -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-semibold text-slate-800">
+                        Hedefe ulaşma süresi (hafta)
+                    </div>
+                    <div id="out-hafta" class="col-span-5 sm:col-span-5 px-4 py-3 text-right sm:text-center text-base sm:text-lg font-bold text-indigo-700 bg-indigo-50/40 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+
+                <!-- Hedefe Ulaşma Tarihi -->
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-4 py-3 text-sm sm:text-base font-bold text-indigo-950">
+                        Hedefe Ulaşma Tarihi
+                    </div>
+                    <div id="out-tarih" class="col-span-5 sm:col-span-5 px-4 py-3 text-right sm:text-center text-base sm:text-lg font-extrabold text-emerald-700 bg-emerald-50/70 min-h-[48px] flex items-center justify-center">
+                        
+                    </div>
+                </div>
+            </section>
+
+            <!-- BÖLÜM 5: Alt Çağrı ve DEVAM Butonu -->
+            <section class="rounded-2xl bg-gradient-to-br from-indigo-900 to-slate-900 text-white overflow-hidden shadow-lg">
+                <div class="px-5 py-4 text-sm sm:text-base font-medium leading-relaxed border-b border-white/10">
+                    Daha hareketli bir hayat ve Egzersiz Programı ile hedefinize daha erken ulaşmak ister misiniz?
+                </div>
+                <div class="grid grid-cols-12 items-center">
+                    <div class="col-span-7 sm:col-span-7 px-5 py-4 text-sm sm:text-base font-semibold text-indigo-100">
+                        Cevabınız 'Evet' ise Devam Tuşuna Basın
+                    </div>
+                    <div class="col-span-5 sm:col-span-5 p-3">
+                        <button type="button" onclick="openStep2()"
+                            class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-fuchsia-500 to-pink-500 hover:from-fuchsia-600 hover:to-pink-600 text-white font-extrabold tracking-wider text-sm sm:text-base shadow-lg shadow-pink-500/30 active:scale-95 transition transform cursor-pointer flex items-center justify-center gap-2">
+                            <span>DEVAM</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Uyarı Mesaj Kutusu (alert yerine) -->
+            <div id="msg-box" class="hidden rounded-xl bg-amber-50 border border-amber-300 text-amber-800 px-4 py-3 text-sm font-medium flex items-center gap-2">
+                <i class="fa-solid fa-circle-exclamation text-amber-500"></i>
+                <span id="msg-text">Lütfen önce Yaş, Cinsiyet, Boy, Kilo ve Hedef Kilo bilgilerinizi giriniz.</span>
             </div>
-        </div>
-    </main>
+
+        </main>
+
+        <!-- ADIM 2: Egzersiz Programı Planlayıcısı -->
+        <section id="step-2" class="hidden p-4 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div>
+                    <h2 class="text-xl font-extrabold text-indigo-950">Egzersiz Programı Planlayıcısı</h2>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Haftalık egzersiz sürelerinizi girin, yeni hedef tarihinizi anında görün.</p>
+                </div>
+                <button type="button" onclick="closeStep2()"
+                    class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition cursor-pointer flex items-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Geri Dön</span>
+                </button>
+            </div>
+
+            <!-- Egzersiz Süre Girişleri -->
+            <div class="rounded-2xl border border-indigo-100 bg-white overflow-hidden shadow-sm divide-y divide-indigo-100">
+                <div class="bg-indigo-900 text-white px-4 py-2.5 text-sm font-bold flex justify-between">
+                    <span>Egzersiz Türü</span>
+                    <span>Haftalık Süre (dk)</span>
+                </div>
+                <div class="grid grid-cols-12 items-center px-4 py-2.5">
+                    <span class="col-span-7 text-sm font-semibold text-slate-800"><i class="fa-solid fa-person-walking text-emerald-500 w-5"></i> Tempolu Yürüyüş</span>
+                    <div class="col-span-5">
+                        <input type="number" id="ex-yuruyus" min="0" step="10" placeholder="dk" oninput="calculateExercise()"
+                            class="w-full text-center font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 items-center px-4 py-2.5">
+                    <span class="col-span-7 text-sm font-semibold text-slate-800"><i class="fa-solid fa-person-running text-rose-500 w-5"></i> Koşu</span>
+                    <div class="col-span-5">
+                        <input type="number" id="ex-kosu" min="0" step="10" placeholder="dk" oninput="calculateExercise()"
+                            class="w-full text-center font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 items-center px-4 py-2.5">
+                    <span class="col-span-7 text-sm font-semibold text-slate-800"><i class="fa-solid fa-person-biking text-sky-500 w-5"></i> Bisiklet</span>
+                    <div class="col-span-5">
+                        <input type="number" id="ex-bisiklet" min="0" step="10" placeholder="dk" oninput="calculateExercise()"
+                            class="w-full text-center font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 items-center px-4 py-2.5">
+                    <span class="col-span-7 text-sm font-semibold text-slate-800"><i class="fa-solid fa-person-swimming text-teal-500 w-5"></i> Yüzme</span>
+                    <div class="col-span-5">
+                        <input type="number" id="ex-yuzme" min="0" step="10" placeholder="dk" oninput="calculateExercise()"
+                            class="w-full text-center font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+                <div class="grid grid-cols-12 items-center px-4 py-2.5">
+                    <span class="col-span-7 text-sm font-semibold text-slate-800"><i class="fa-solid fa-dumbbell text-indigo-500 w-5"></i> Fitness / Güç</span>
+                    <div class="col-span-5">
+                        <input type="number" id="ex-fitness" min="0" step="10" placeholder="dk" oninput="calculateExercise()"
+                            class="w-full text-center font-bold bg-indigo-50/60 border border-indigo-200 rounded-xl py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Yeni Hesaplama Sonuçları -->
+            <div class="rounded-2xl bg-gradient-to-br from-emerald-600 to-teal-700 text-white p-5 shadow-lg space-y-3">
+                <h3 class="text-sm font-bold uppercase tracking-wider text-emerald-100 flex items-center gap-2">
+                    <i class="fa-solid fa-rocket"></i> Egzersizli Yeni Hedef Özeti
+                </h3>
+                <div class="grid grid-cols-2 gap-3 text-sm">
+                    <div class="bg-white/15 rounded-xl p-3">
+                        <p class="text-xs text-emerald-100">Günlük Ek Egzersiz</p>
+                        <p class="text-lg font-extrabold mt-0.5"><span id="ex-out-gunluk">0</span> cal</p>
+                    </div>
+                    <div class="bg-white/15 rounded-xl p-3">
+                        <p class="text-xs text-emerald-100">Yeni Haftalık Kayıp</p>
+                        <p class="text-lg font-extrabold mt-0.5"><span id="ex-out-haftalik">—</span> kg</p>
+                    </div>
+                    <div class="bg-white/15 rounded-xl p-3">
+                        <p class="text-xs text-emerald-100">Yeni Hedef Süresi</p>
+                        <p class="text-lg font-extrabold mt-0.5"><span id="ex-out-hafta">—</span> hafta</p>
+                    </div>
+                    <div class="bg-white/25 border border-white/30 rounded-xl p-3">
+                        <p class="text-xs text-emerald-50">Yeni Hedef Tarihi</p>
+                        <p id="ex-out-tarih" class="text-lg font-extrabold mt-0.5">—</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
 
     <script>
-        lucide.createIcons();
+        // Gizli MET tablosu katsayısı (8sa uyku*0.9 + 5sa dinlenme*1.0 + 9sa oturma*1.3 + 2sa ayakta*1.8)
+        // Excel örneğindeki BMR (1326.5) -> Günlük Hareketsiz İhtiyaç (1596) oranı
+        const HIDDEN_MET_FACTOR = 1596 / 1326.5;
 
-        const baseDietItems = [
-            { id: 'meat', name: 'Etler (koyun but, yumurta)', baseG: 350, p: 17, k: 0, y: 10, cal: 200 },
-            { id: 'dairy', name: 'Sütler (peynir + kefir)', baseG: 200, p: 15, k: 8, y: 10, cal: 160 },
-            { id: 'legume', name: 'Bakliyat (K. mercimek)*', baseG: 35, p: 25, k: 42, y: 1.5, cal: 322 },
-            { id: 'veg', name: 'Sebzeler (biber, domates...)', baseG: 120, p: 1, k: 2.5, y: 0.2, cal: 25 },
-            { id: 'grain', name: 'Tahıllar*', baseG: 25, p: 9, k: 50, y: 3.2, cal: 276 },
-            { id: 'fruit', name: 'Meyve', baseG: 70, p: 0.5, k: 15, y: 0.2, cal: 70 },
-            { id: 'oil', name: 'Yağ (Zeytinyağı, kuyruk y.)', baseG: 6, p: 0.05, k: 0, y: 95, cal: 850 }
-        ];
-
-        let state = {
-            age: null, weight: null, height: null, gender: null,
-            minIdeal: 0, maxIdeal: 0, bmr: 0,
-            targetWeight: null, targetValid: false, tab2Unlocked: false
+        let currentState = {
+            kilo: 0,
+            hedef: 0,
+            acik: 0,
+            haftalikKilo: 0,
+            hafta: 0,
+            ready: false
         };
 
-        function buildDietTable() {
-            const tbody = document.getElementById('dietTableBody');
-            tbody.innerHTML = '';
-            baseDietItems.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td class="py-1 px-2 font-medium text-slate-800">${item.name}</td>
-                    <td class="py-1 px-1"><input type="number" id="diet_${item.id}" class="table-input" step="1" min="0" max="2000" value="${item.baseG}"></td>
-                    <td class="py-1 px-1 text-center text-slate-600" id="p_${item.id}">0</td>
-                    <td class="py-1 px-1 text-center text-slate-600" id="k_${item.id}">0</td>
-                    <td class="py-1 px-1 text-center text-slate-600" id="y_${item.id}">0</td>
-                    <td class="py-1 px-2 text-right font-semibold text-slate-900" id="cal_${item.id}">0</td>
-                `;
-                tbody.appendChild(tr);
-                document.getElementById(`diet_${item.id}`).addEventListener('input', calculateDiet);
+        function formatTR(num, decimals = 1) {
+            return num.toLocaleString('tr-TR', {
+                minimumFractionDigits: decimals,
+                maximumFractionDigits: decimals
             });
         }
 
-        function switchTab(tabNum) {
-            if (tabNum === 2 && !state.tab2Unlocked) return;
-            const page1 = document.getElementById('page1');
-            const page2 = document.getElementById('page2');
-            const tab1 = document.getElementById('tab1');
-            const tab2 = document.getElementById('tab2');
+        function formatDateTR(date) {
+            const d = String(date.getDate()).padStart(2, '0');
+            const m = String(date.getMonth() + 1).padStart(2, '0');
+            const y = date.getFullYear();
+            return `${d}.${m}.${y}`;
+        }
 
-            if (tabNum === 1) {
-                page1.classList.remove('hidden');
-                page2.classList.add('hidden');
-                tab1.className = 'px-3 py-1 rounded-md text-xs font-bold bg-white text-brand-700 shadow-sm transition-all';
-                tab2.className = state.tab2Unlocked
-                    ? 'px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition-all'
-                    : 'px-3 py-1 rounded-md text-xs font-bold text-slate-400 cursor-not-allowed transition-all';
+        function addWeeksToToday(weeks) {
+            const today = new Date();
+            today.setDate(today.getDate() + Math.round(weeks * 7));
+            return today;
+        }
+
+        function clearOutputs() {
+            document.getElementById('out-vki').textContent = '';
+            const banner = document.getElementById('vki-banner');
+            banner.textContent = '';
+            banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-slate-100 text-slate-400 border-t border-indigo-100 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+            document.getElementById('out-normal-aralik').textContent = '';
+            document.getElementById('out-bmr').textContent = '';
+            document.getElementById('out-hareketsiz').textContent = '';
+            document.getElementById('out-acik').textContent = '';
+            document.getElementById('out-gunluk-kilo').textContent = '';
+            document.getElementById('out-haftalik-kilo').textContent = '';
+            document.getElementById('out-hafta').textContent = '';
+            document.getElementById('out-tarih').textContent = '';
+            currentState.ready = false;
+        }
+
+        function calculate() {
+            const yasVal = document.getElementById('input-yas').value.trim();
+            const cinsiyetVal = document.getElementById('input-cinsiyet').value.trim();
+            const boyVal = document.getElementById('input-boy').value.trim();
+            const kiloVal = document.getElementById('input-kilo').value.trim();
+            const hedefVal = document.getElementById('input-hedef').value.trim();
+
+            document.getElementById('msg-box').classList.add('hidden');
+
+            const boy = parseFloat(boyVal);
+            const kilo = parseFloat(kiloVal);
+            const yas = parseFloat(yasVal);
+            const hedef = parseFloat(hedefVal);
+
+            // Boy girildiyse Normal Kilo Aralığını göster
+            if (!isNaN(boy) && boy > 0) {
+                const boyM = boy / 100;
+                const minN = 18.5 * boyM * boyM;
+                const maxN = 25 * boyM * boyM;
+                document.getElementById('out-normal-aralik').textContent =
+                    `${formatTR(minN, 1)} kg - ${formatTR(maxN, 1)} kg`;
             } else {
-                page1.classList.add('hidden');
-                page2.classList.remove('hidden');
-                tab2.className = 'px-3 py-1 rounded-md text-xs font-bold bg-white text-brand-700 shadow-sm transition-all';
-                tab1.className = 'px-3 py-1 rounded-md text-xs font-bold text-slate-600 hover:text-slate-900 transition-all';
-                calculateActivitiesAndSummary();
+                document.getElementById('out-normal-aralik').textContent = '';
+            }
+
+            // Boy ve Kilo girildiyse VKİ hesapla
+            if (!isNaN(boy) && boy > 0 && !isNaN(kilo) && kilo > 0) {
+                const boyM = boy / 100;
+                const vki = kilo / (boyM * boyM);
+                document.getElementById('out-vki').textContent = formatTR(vki, 1);
+
+                const banner = document.getElementById('vki-banner');
+                if (vki < 18.5) {
+                    banner.textContent = 'Zayıfsınız (VKİ: <18,5)';
+                    banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-sky-100 text-sky-800 border-t border-sky-200 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+                } else if (vki < 25) {
+                    banner.textContent = 'Normal kilodasınız (VKİ: 18,5-25)';
+                    banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-emerald-100 text-emerald-800 border-t border-emerald-200 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+                } else if (vki < 30) {
+                    banner.textContent = 'Fazla kilolusunuz (VKİ:25-30)';
+                    banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-amber-100 text-amber-800 border-t border-amber-200 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+                } else {
+                    banner.textContent = 'Obezite sınıfındasınız (VKİ: 30+)';
+                    banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-rose-100 text-rose-800 border-t border-rose-200 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+                }
+            } else {
+                document.getElementById('out-vki').textContent = '';
+                const banner = document.getElementById('vki-banner');
+                banner.textContent = '';
+                banner.className = 'w-full px-4 py-2.5 text-center text-sm sm:text-base font-bold bg-slate-100 text-slate-400 border-t border-indigo-100 transition-colors duration-300 min-h-[42px] flex items-center justify-center';
+            }
+
+            // Yaş, Cinsiyet, Boy, Kilo tamamsa BMR ve Kalori hesapla
+            if (!isNaN(yas) && yas > 0 && (cinsiyetVal === 'k' || cinsiyetVal === 'e') && !isNaN(boy) && boy > 0 && !isNaN(kilo) && kilo > 0) {
+                let bmrRaw = (cinsiyetVal === 'k')
+                    ? (10 * kilo) + (6.25 * boy) - (5 * yas) - 161
+                    : (10 * kilo) + (6.25 * boy) - (5 * yas) + 5;
+
+                const bmr = Math.round(bmrRaw);
+                const hareketsiz = Math.round(bmrRaw * HIDDEN_MET_FACTOR);
+                const acik = Math.max(0, hareketsiz - bmr);
+                const gunlukKiloGr = Math.round((acik / 7700) * 1000);
+                const haftalikKiloKg = (acik * 7) / 7700;
+
+                document.getElementById('out-bmr').textContent = bmr;
+                document.getElementById('out-hareketsiz').textContent = hareketsiz;
+                document.getElementById('out-acik').textContent = acik;
+                document.getElementById('out-gunluk-kilo').textContent = gunlukKiloGr;
+                document.getElementById('out-haftalik-kilo').textContent = formatTR(haftalikKiloKg, 2);
+
+                currentState.kilo = kilo;
+                currentState.acik = acik;
+                currentState.haftalikKilo = haftalikKiloKg;
+
+                // Hedef Kilo da girildiyse süre ve tarihi hesapla
+                if (!isNaN(hedef) && hedef > 0) {
+                    currentState.hedef = hedef;
+                    currentState.ready = true;
+                    const fark = kilo - hedef;
+                    if (fark > 0 && haftalikKiloKg > 0) {
+                        const hafta = Math.ceil(fark / haftalikKiloKg);
+                        currentState.hafta = hafta;
+                        document.getElementById('out-hafta').textContent = hafta;
+                        document.getElementById('out-tarih').textContent = formatDateTR(addWeeksToToday(hafta));
+                    } else {
+                        currentState.hafta = 0;
+                        document.getElementById('out-hafta').textContent = '0';
+                        document.getElementById('out-tarih').textContent = 'Hedef tamam';
+                    }
+                } else {
+                    currentState.ready = false;
+                    document.getElementById('out-hafta').textContent = '';
+                    document.getElementById('out-tarih').textContent = '';
+                }
+            } else {
+                document.getElementById('out-bmr').textContent = '';
+                document.getElementById('out-hareketsiz').textContent = '';
+                document.getElementById('out-acik').textContent = '';
+                document.getElementById('out-gunluk-kilo').textContent = '';
+                document.getElementById('out-haftalik-kilo').textContent = '';
+                document.getElementById('out-hafta').textContent = '';
+                document.getElementById('out-tarih').textContent = '';
+                currentState.ready = false;
             }
         }
 
-        function showError(msg) {
-            const box = document.getElementById('errorBox');
-            document.getElementById('errorText').textContent = msg;
-            box.classList.remove('hidden');
-        }
-
-        function hideError() {
-            document.getElementById('errorBox').classList.add('hidden');
-        }
-
-        function handleCalculate(e) {
-            if (e) e.preventDefault();
-            hideError();
-
-            const height = parseFloat(document.getElementById('height').value);
-            const weight = parseFloat(document.getElementById('weight').value);
-            const age = parseInt(document.getElementById('age').value, 10);
-            const genderEl = document.querySelector('input[name="gender"]:checked');
-
-            if (isNaN(height) || height < 50 || height > 250) return showError('Lütfen geçerli bir boy değeri giriniz (50 - 250 cm).');
-            if (isNaN(weight) || weight < 20 || weight > 300) return showError('Lütfen geçerli bir ağırlık değeri giriniz (20 - 300 kg).');
-            if (isNaN(age) || age < 10 || age > 120) return showError('Lütfen geçerli bir yaş değeri giriniz (10 - 120).');
-            if (!genderEl) return showError('Lütfen cinsiyetinizi (Kadın: k / Erkek: e) seçiniz.');
-
-            state.height = height;
-            state.weight = weight;
-            state.age = age;
-            state.gender = genderEl.value;
-
-            const hM = height / 100;
-            const bmi = weight / (hM * hM);
-            state.minIdeal = 18.5 * (hM * hM);
-            state.maxIdeal = 24.9 * (hM * hM);
-
-            document.getElementById('bmiValue').textContent = bmi.toFixed(1);
-            document.getElementById('minIdealWeight').textContent = state.minIdeal.toFixed(1);
-            document.getElementById('maxIdealWeight').textContent = state.maxIdeal.toFixed(1);
-
-            const badge = document.getElementById('bmiBadge');
-            if (bmi < 18.5) {
-                badge.textContent = 'Zayıf';
-                badge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-sky-100 text-sky-700';
-            } else if (bmi < 25) {
-                badge.textContent = 'Normal';
-                badge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-emerald-100 text-emerald-700';
-            } else if (bmi < 30) {
-                badge.textContent = 'Kilolu';
-                badge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-700';
-            } else {
-                badge.textContent = 'Obez';
-                badge.className = 'inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold bg-rose-100 text-rose-700';
-            }
-
-            let markerPct = ((bmi - 15) / (35 - 15)) * 100;
-            markerPct = Math.max(2, Math.min(98, markerPct));
-            document.getElementById('bmiMarker').style.left = `${markerPct}%`;
-
-            if (state.gender === 'k') {
-                state.bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
-                document.getElementById('formulaPreview').textContent = `(10×${weight})+(6.25×${height})-(5×${age})-161`;
-            } else {
-                state.bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
-                document.getElementById('formulaPreview').textContent = `(10×${weight})+(6.25×${height})-(5×${age})+5`;
-            }
-            document.getElementById('bmrValue').textContent = Math.round(state.bmr).toLocaleString('tr-TR');
-            document.getElementById('targetRangeText').textContent = `Geçerli aralık: ${state.minIdeal.toFixed(1)} kg - ${state.maxIdeal.toFixed(1)} kg`;
-
-            document.getElementById('resultsSection').classList.remove('hidden');
-
-            // İstenene otomatik eşitleme
-            autoScaleDietToBMR();
-            validateTargetWeight();
-        }
-
-        function autoScaleDietToBMR() {
-            const ratio = state.bmr / 1332;
-            baseDietItems.forEach(item => {
-                const input = document.getElementById(`diet_${item.id}`);
-                if (input) input.value = Math.round(item.baseG * ratio);
-            });
-            calculateDiet();
-        }
-
-        function validateTargetWeight() {
-            const raw = document.getElementById('targetWeight').value.trim();
-            const fb = document.getElementById('targetWeightFeedback');
-            const btn = document.getElementById('showProgramBtn');
-            const tab2 = document.getElementById('tab2');
-
-            if (raw === '') {
-                state.targetWeight = null;
-                state.targetValid = false;
-                fb.classList.add('hidden');
-                btn.disabled = true;
-                btn.className = 'w-full bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
+        function openStep2() {
+            if (!currentState.ready) {
+                document.getElementById('msg-box').classList.remove('hidden');
                 return;
             }
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.remove('hidden');
+            calculateExercise();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
 
-            const val = parseFloat(raw);
-            if (isNaN(val) || val <= 0) {
-                state.targetWeight = null;
-                state.targetValid = false;
-                fb.textContent = 'Lütfen geçerli bir hedef kilo giriniz.';
-                fb.className = 'text-[11px] font-medium text-rose-600';
-                fb.classList.remove('hidden');
-                btn.disabled = true;
-                btn.className = 'w-full bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
+        function closeStep2() {
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-1').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function calculateExercise() {
+            if (!currentState.ready) return;
+
+            const w = currentState.kilo;
+            const mYuruyus = parseFloat(document.getElementById('ex-yuruyus').value) || 0;
+            const mKosu = parseFloat(document.getElementById('ex-kosu').value) || 0;
+            const mBisiklet = parseFloat(document.getElementById('ex-bisiklet').value) || 0;
+            const mYuzme = parseFloat(document.getElementById('ex-yuzme').value) || 0;
+            const mFitness = parseFloat(document.getElementById('ex-fitness').value) || 0;
+
+            // MET bazlı haftalık kalori yakımı: (MET * 3.5 * kg / 200) * dakika
+            const haftalikEkCal =
+                ((3.8 * 3.5 * w / 200) * mYuruyus) +
+                ((9.0 * 3.5 * w / 200) * mKosu) +
+                ((6.5 * 3.5 * w / 200) * mBisiklet) +
+                ((7.0 * 3.5 * w / 200) * mYuzme) +
+                ((5.5 * 3.5 * w / 200) * mFitness);
+
+            const gunlukEkCal = Math.round(haftalikEkCal / 7);
+            const yeniAcik = currentState.acik + gunlukEkCal;
+            const yeniHaftalikKg = (yeniAcik * 7) / 7700;
+            const fark = currentState.kilo - currentState.hedef;
+
+            document.getElementById('ex-out-gunluk').textContent = gunlukEkCal;
+            document.getElementById('ex-out-haftalik').textContent = formatTR(yeniHaftalikKg, 2);
+
+            if (fark > 0 && yeniHaftalikKg > 0) {
+                const yeniHafta = Math.ceil(fark / yeniHaftalikKg);
+                document.getElementById('ex-out-hafta').textContent = yeniHafta;
+                document.getElementById('ex-out-tarih').textContent = formatDateTR(addWeeksToToday(yeniHafta));
             } else {
-                state.targetWeight = val;
-                state.targetValid = true;
-                state.tab2Unlocked = true;
-                tab2.disabled = false;
-
-                if (val < state.minIdeal || val > state.maxIdeal) {
-                    fb.textContent = `Uyarı: Sınır dışı seçim! İdeal aralık ${state.minIdeal.toFixed(1)} kg - ${state.maxIdeal.toFixed(1)} kg arasıdır, ancak yine de devam edebilirsiniz.`;
-                    fb.className = 'text-[11px] font-medium text-amber-600';
-                } else {
-                    fb.textContent = `Uygun! Hedef kilo (${val.toFixed(1)} kg) ideal aralıkta.`;
-                    fb.className = 'text-[11px] font-medium text-emerald-600';
-                }
-                fb.classList.remove('hidden');
-                btn.disabled = false;
-                btn.className = 'w-full bg-brand-600 hover:bg-brand-700 active:scale-[0.99] text-white cursor-pointer font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all shadow-sm';
+                document.getElementById('ex-out-hafta').textContent = '0';
+                document.getElementById('ex-out-tarih').textContent = 'Hedef tamam';
             }
         }
-
-        function calculateActivitiesAndSummary() {
-            if (!state.bmr || !state.weight) return;
-
-            const sleep = Math.max(0, parseFloat(document.getElementById('actSleep').value) || 0);
-            const rest = Math.max(0, parseFloat(document.getElementById('actRest').value) || 0);
-            const stand = Math.max(0, parseFloat(document.getElementById('actStand').value) || 0);
-
-            const walk = Math.max(0, parseFloat(document.getElementById('actWalk').value) || 0);
-            const house = Math.max(0, parseFloat(document.getElementById('actHouse').value) || 0);
-            const ironDay = (Math.max(0, parseFloat(document.getElementById('actIron').value) || 0)) / 7;
-            const dumbbellDay = ((Math.max(0, parseFloat(document.getElementById('actDumbbell').value) || 0)) * 3) / 7 / 60;
-            const squatDay = ((Math.max(0, parseFloat(document.getElementById('actSquat').value) || 0)) * 3) / 7 / 60;
-            const otherDay = ((Math.max(0, parseFloat(document.getElementById('actOther').value) || 0)) * 3) / 7 / 60;
-
-            const exHours = walk + house + ironDay + dumbbellDay + squatDay + otherDay;
-            const sitHours = Math.max(0, 24 - (sleep + rest + stand + exHours));
-            const normalHours = sleep + rest + sitHours + stand;
-
-            const calSleep = (state.bmr / 24) * 1.0 * sleep;
-            const calRest = (state.bmr / 24) * 1.2 * rest;
-            const calSit = (state.bmr / 24) * 1.3 * sitHours;
-            const calStand = (state.bmr / 24) * 1.5 * stand;
-            const normalCal = calSleep + calRest + calSit + calStand;
-
-            const calWalk = (state.bmr / 24) * 2.3 * walk;
-            const calHouse = (state.bmr / 24) * 3.0 * house;
-            const calIron = (state.bmr / 24) * 3.5 * ironDay;
-            const calDumbbell = (state.bmr / 24) * 3.5 * dumbbellDay;
-            const calSquat = (state.bmr / 24) * 3.5 * squatDay;
-            const calOther = (state.bmr / 24) * 3.5 * otherDay;
-            const exCal = calWalk + calHouse + calIron + calDumbbell + calSquat + calOther;
-
-            const totalNeed = normalCal + exCal;
-
-            document.getElementById('daySleep').textContent = sleep.toFixed(2);
-            document.getElementById('dayRest').textContent = rest.toFixed(2);
-            document.getElementById('sitAuto').textContent = sitHours.toFixed(2);
-            document.getElementById('daySit').textContent = sitHours.toFixed(2);
-            document.getElementById('dayStand').textContent = stand.toFixed(2);
-            document.getElementById('sumNormalHrs').textContent = normalHours.toFixed(2);
-
-            document.getElementById('calSleep').textContent = Math.round(calSleep);
-            document.getElementById('calRest').textContent = Math.round(calRest);
-            document.getElementById('calSit').textContent = Math.round(calSit);
-            document.getElementById('calStand').textContent = Math.round(calStand);
-            document.getElementById('sumNormalTableCal').textContent = Math.round(normalCal);
-
-            document.getElementById('dayWalk').textContent = walk.toFixed(2);
-            document.getElementById('dayHouse').textContent = house.toFixed(2);
-            document.getElementById('dayIron').textContent = ironDay.toFixed(2);
-            document.getElementById('dayDumbbell').textContent = dumbbellDay.toFixed(2);
-            document.getElementById('daySquat').textContent = squatDay.toFixed(2);
-            document.getElementById('dayOther').textContent = otherDay.toFixed(2);
-            document.getElementById('sumExHrs').textContent = exHours.toFixed(2);
-
-            document.getElementById('calWalk').textContent = Math.round(calWalk);
-            document.getElementById('calHouse').textContent = Math.round(calHouse);
-            document.getElementById('calIron').textContent = Math.round(calIron);
-            document.getElementById('calDumbbell').textContent = Math.round(calDumbbell);
-            document.getElementById('calSquat').textContent = Math.round(calSquat);
-            document.getElementById('calOther').textContent = Math.round(calOther);
-            document.getElementById('sumExTableCal').textContent = Math.round(exCal);
-
-            document.getElementById('sumAllHrs').textContent = (normalHours + exHours).toFixed(2);
-            document.getElementById('sumAllTableCal').textContent = Math.round(totalNeed);
-
-            // Özet ve Tahmin (sadece 4 metrik)
-            const deficit = totalNeed - state.bmr;
-            const dailyLossG = (deficit / 7700) * 1000;
-            const weeklyLossKg = (dailyLossG * 7) / 1000;
-            const targetW = state.targetWeight !== null ? state.targetWeight : state.maxIdeal;
-            const diffKg = targetW - state.weight;
-            const weeks = weeklyLossKg > 0 && diffKg < 0 ? Math.abs(diffKg) / weeklyLossKg : 0;
-
-            document.getElementById('sumDeficit').textContent = Math.round(deficit);
-            document.getElementById('sumDailyLoss').textContent = Math.max(0, Math.round(dailyLossG));
-            document.getElementById('sumWeeklyLoss').textContent = Math.max(0, weeklyLossKg).toFixed(2);
-            document.getElementById('sumDiffKg').textContent = (diffKg > 0 ? '+' : '') + diffKg.toFixed(1);
-            document.getElementById('sumWeeks').textContent = weeks > 0 ? weeks.toFixed(1) : '-';
-
-            calculateDiet();
-        }
-
-        function calculateDiet() {
-            if (!state.bmr || !state.weight) return;
-
-            let sumG = 0, sumP = 0, sumK = 0, sumY = 0, sumCal = 0;
-
-            baseDietItems.forEach(item => {
-                const g = Math.max(0, parseFloat(document.getElementById(`diet_${item.id}`).value) || 0);
-                const p = (g * item.p) / 100;
-                const k = (g * item.k) / 100;
-                const y = (g * item.y) / 100;
-                const cal = (g * item.cal) / 100;
-
-                document.getElementById(`p_${item.id}`).textContent = p.toFixed(1);
-                document.getElementById(`k_${item.id}`).textContent = k.toFixed(1);
-                document.getElementById(`y_${item.id}`).textContent = y.toFixed(1);
-                document.getElementById(`cal_${item.id}`).textContent = cal.toFixed(1);
-
-                sumG += g; sumP += p; sumK += k; sumY += y; sumCal += cal;
-            });
-
-            document.getElementById('dietSumG').textContent = Math.round(sumG);
-            document.getElementById('dietSumP').textContent = sumP.toFixed(1);
-            document.getElementById('dietSumK').textContent = sumK.toFixed(1);
-            document.getElementById('dietSumY').textContent = sumY.toFixed(1);
-            document.getElementById('dietSumCal').textContent = sumCal.toFixed(1);
-
-            const reqP = state.weight * 1.4;
-            const reqK = state.weight * 0.7;
-            const reqY = state.weight * 0.7;
-            const reqCal = state.bmr;
-
-            document.getElementById('reqP').textContent = reqP.toFixed(1);
-            document.getElementById('reqK').textContent = reqK.toFixed(1);
-            document.getElementById('reqY').textContent = reqY.toFixed(1);
-            document.getElementById('reqCal').textContent = Math.round(reqCal);
-
-            const setDiffBadge = (id, actual, target, tol) => {
-                const el = document.getElementById(id);
-                const d = actual - target;
-                el.textContent = `(${d > 0 ? '+' : ''}${d.toFixed(1)})`;
-                el.className = `block text-[9px] font-semibold leading-tight ${Math.abs(d) <= tol ? 'text-emerald-600' : 'text-rose-600'}`;
-            };
-
-            setDiffBadge('diffP', sumP, reqP, 6);
-            setDiffBadge('diffK', sumK, reqK, 8);
-            setDiffBadge('diffY', sumY, reqY, 12);
-            setDiffBadge('diffCal', sumCal, reqCal, 30);
-
-            const diff = sumCal - reqCal;
-            const statusEl = document.getElementById('dietDiffStatus');
-            if (Math.abs(diff) <= 50) {
-                statusEl.textContent = `Hedefe tam uygun (${diff >= 0 ? '+' : ''}${diff.toFixed(0)} kcal)`;
-                statusEl.className = 'font-semibold text-emerald-700';
-            } else if (diff > 50) {
-                statusEl.textContent = `Hedefin ${diff.toFixed(0)} kcal üzerinde`;
-                statusEl.className = 'font-semibold text-amber-600';
-            } else {
-                statusEl.textContent = `Hedefin ${Math.abs(diff).toFixed(0)} kcal altında`;
-                statusEl.className = 'font-semibold text-rose-600';
-            }
-        }
-
-        function resetForm() {
-            hideError();
-            document.getElementById('height').value = '';
-            document.getElementById('weight').value = '';
-            document.getElementById('age').value = '';
-            document.querySelectorAll('input[name="gender"]').forEach(r => r.checked = false);
-            document.getElementById('targetWeight').value = '';
-            document.getElementById('targetWeightFeedback').classList.add('hidden');
-            document.getElementById('resultsSection').classList.add('hidden');
-            document.getElementById('showProgramBtn').disabled = true;
-            document.getElementById('showProgramBtn').className = 'w-full bg-slate-300 text-slate-500 cursor-not-allowed font-bold py-2 px-3 rounded-lg text-xs sm:text-sm flex items-center justify-center gap-1.5 transition-all';
-            state = { age: null, weight: null, height: null, gender: null, minIdeal: 0, maxIdeal: 0, bmr: 0, targetWeight: null, targetValid: false, tab2Unlocked: false };
-            document.getElementById('tab2').disabled = true;
-            switchTab(1);
-        }
-
-        document.getElementById('calcForm').addEventListener('submit', handleCalculate);
-        document.getElementById('targetWeight').addEventListener('input', validateTargetWeight);
-        document.getElementById('showProgramBtn').addEventListener('click', () => {
-            if (state.targetValid) switchTab(2);
-        });
-
-        ['actSleep', 'actRest', 'actStand', 'actWalk', 'actHouse', 'actIron', 'actDumbbell', 'actSquat', 'actOther'].forEach(id => {
-            document.getElementById(id).addEventListener('input', calculateActivitiesAndSummary);
-        });
-
-        buildDietTable();
     </script>
 </body>
 </html>
