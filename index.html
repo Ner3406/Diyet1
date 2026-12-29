@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hedefini Belirle - Diyet ve Egzersiz Programı</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <style>
         /* =================================================================
            TEMEL SIFIRLAMA VE PASTEL TASARIM DEĞİŞKENLERİ
@@ -727,6 +728,82 @@
             <button type="button" id="btn-p3-back" class="btn btn-teal btn-full">
                 ← Egzersiz programı
             </button>
+            <button type="button" id="btn-to-page4" class="btn btn-warm btn-full">
+                Program Özeti →
+            </button>
+        </main>
+    </div>
+
+    <!-- =================================================================
+         SAYFA 4: PROGRAM ÖZETİ
+    ================================================================== -->
+    <div id="page4" class="app-page bg-page-1 hidden">
+        <header class="page-header">
+            <h1 class="page-title">Program Özeti</h1>
+            <p class="page-subtitle">Kişisel hedef, seçilen egzersiz ve diyet programınızın özeti.</p>
+        </header>
+
+        <main class="page-main">
+            <div id="summary-capture-area" style="display:flex; flex-direction:column; gap:12px;">
+                <!-- Kart 1: Özet Bilgiler -->
+                <section class="card">
+                    <h2 class="card-title" style="margin-bottom:10px;">Özet Bilgiler</h2>
+                    <div class="stat-stack" id="p4-summary-rows">
+                        <!-- JavaScript ile doldurulur -->
+                    </div>
+                </section>
+
+                <!-- Kart 2: Seçilen Egzersizler -->
+                <section class="card">
+                    <h2 class="card-title" style="margin-bottom:10px;">Seçilen Egzersizler</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:72%;">Egzersiz Türü</th>
+                                    <th class="text-right" style="width:28%;">Süre <small>(sa/hafta)</small></th>
+                                </tr>
+                            </thead>
+                            <tbody id="p4-exercise-body">
+                                <!-- JavaScript ile doldurulur -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Kart 3: Diyet Programım -->
+                <section class="card">
+                    <h2 class="card-title" style="margin-bottom:10px;">Diyet Programım</h2>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th style="width:76%;">Besin Grubu</th>
+                                    <th class="text-right" style="width:24%;">Adet</th>
+                                </tr>
+                            </thead>
+                            <tbody id="p4-food-body">
+                                <!-- JavaScript ile doldurulur -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Ekran Görüntüsü Kopyala -->
+            <section class="card" style="padding:12px;">
+                <button type="button" id="btn-copy-summary" class="btn btn-teal btn-full">
+                    Program Özetini Ekran Görüntüsü olarak Kopyala
+                </button>
+                <div id="copy-status" style="margin-top:8px; font-size:12px; font-weight:700; text-align:center; color:var(--teal-text); min-height:16px;"></div>
+            </section>
+
+            <!-- Navigasyon -->
+            <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px;">
+                <button type="button" id="btn-p4-ex" class="btn btn-warm btn-pill">Egzersiz sayfası</button>
+                <button type="button" id="btn-p4-diet" class="btn btn-teal btn-pill">Diyet sayfası</button>
+                <button type="button" id="btn-p4-home" class="btn btn-stone btn-pill">Giriş</button>
+            </div>
         </main>
     </div>
 
@@ -784,7 +861,7 @@
                 const page1 = document.getElementById('page1');
                 const page2 = document.getElementById('page2');
                 const page3 = document.getElementById('page3');
-
+                const page4 = document.getElementById('page4');
                 const inputYas = document.getElementById('yas');
                 const inputCinsiyet = document.getElementById('cinsiyet');
                 const inputBoy = document.getElementById('boy');
@@ -893,6 +970,7 @@
                     page1.classList.add('hidden');
                     page2.classList.add('hidden');
                     page3.classList.add('hidden');
+                    page4.classList.add('hidden');
 
                     if (pageNumber === 1) {
                         page1.classList.remove('hidden');
@@ -903,6 +981,12 @@
                         appState.dietTargetKcal = Math.round(getActiveDietCalories());
                         optimizeDiet(appState.dietTargetKcal);
                         page3.classList.remove('hidden');
+                    } else if (pageNumber === 4) {
+                        calculatePage1();
+                        appState.dietTargetKcal = Math.round(getActiveDietCalories());
+                        optimizeDiet(appState.dietTargetKcal);
+                        renderPage4();
+                        page4.classList.remove('hidden');
                     }
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 }
@@ -1229,6 +1313,115 @@
                 }
 
                 // =============================================================
+                // SAYFA 4: PROGRAM ÖZETİ
+                // =============================================================
+                function renderPage4() {
+                    const hasBmr = !Number.isNaN(appState.bmrRaw) && appState.bmrRaw > 0;
+                    let totalExKcal = 0;
+                    const selectedEx = [];
+
+                    exInputs.forEach((inp) => {
+                        const idx = Number(inp.getAttribute('data-ex-index'));
+                        const weeklyHours = parseNum(inp.value);
+                        if (!Number.isNaN(weeklyHours) && weeklyHours > 0) {
+                            selectedEx.push({ name: EXERCISES[idx].name, hours: weeklyHours });
+                            if (hasBmr) {
+                                totalExKcal += ((appState.bmrRaw / 24) * EXERCISES[idx].met * weeklyHours) / 7;
+                            }
+                        }
+                    });
+
+                    const totalBurn = hasBmr ? appState.bmrRaw + totalExKcal : NaN;
+                    const deficit = hasBmr ? Math.max(0, totalBurn - getActiveDietCalories()) : NaN;
+                    const weeklyLossKg = !Number.isNaN(deficit) ? ((deficit / 7.7) * 7) / 1000 : NaN;
+                    let weeksToGoal = NaN;
+                    let goalDateStr = '—';
+
+                    if (!Number.isNaN(appState.hedef) && appState.hedef > 0 && appState.hedef < appState.kilo && weeklyLossKg > 0) {
+                        weeksToGoal = Math.ceil((appState.kilo - appState.hedef) / weeklyLossKg);
+                        goalDateStr = formatDateTR(addWeeksToToday(weeksToGoal));
+                    }
+
+                    const summaryRows = [
+                        ['Başlangıç Tarihi', formatDateTR(new Date())],
+                        ['Yaş', !Number.isNaN(appState.yas) ? appState.yas : '—'],
+                        ['Cinsiyet', appState.cinsiyet || '—'],
+                        ['Boy (cm)', !Number.isNaN(appState.boy) ? formatTR(appState.boy, appState.boy % 1 === 0 ? 0 : 1) : '—'],
+                        ['Kilo (kg)', !Number.isNaN(appState.kilo) ? formatTR(appState.kilo, 1) : '—'],
+                        ['Hedef Kilo (kg)', !Number.isNaN(appState.hedef) ? formatTR(appState.hedef, 1) : '—'],
+                        ['Bazal metabolizma', hasBmr ? formatIntTR(appState.bmrRaw) : '—'],
+                        ['Toplam Harcanan Kalori (kcal/gün)', !Number.isNaN(totalBurn) ? formatIntTR(totalBurn) : '—'],
+                        ['Haftalık verilen kilo (kg/hafta)', !Number.isNaN(weeklyLossKg) ? formatTR(weeklyLossKg, 2) : '—'],
+                        ['Hedefe ulaşma süresi (hafta)', !Number.isNaN(weeksToGoal) ? weeksToGoal : '—'],
+                        ['Hedefe ulaşma tarihi', goalDateStr]
+                    ];
+
+                    document.getElementById('p4-summary-rows').innerHTML = summaryRows.map(([label, val]) => `
+                        <div class="stat-row">
+                            <span class="stat-label">${label}</span>
+                            <span class="stat-val">${val}</span>
+                        </div>
+                    `).join('');
+
+                    const p4ExBody = document.getElementById('p4-exercise-body');
+                    if (selectedEx.length === 0) {
+                        p4ExBody.innerHTML = '<tr><td colspan="2" style="color:#64748b;">Seçilmiş egzersiz yok.</td></tr>';
+                    } else {
+                        p4ExBody.innerHTML = selectedEx.map((ex) => `
+                            <tr>
+                                <td style="font-weight:500; color:#334155;">${ex.name}</td>
+                                <td class="text-right tabular nowrap" style="font-weight:700; color:#0f172a;">${formatTR(ex.hours, ex.hours % 1 === 0 ? 0 : 1)} sa/hafta</td>
+                            </tr>
+                        `).join('');
+                    }
+
+                    document.getElementById('p4-food-body').innerHTML = FOODS.map((f, i) => `
+                        <tr>
+                            <td style="font-weight:500; color:#334155;">${f.name}</td>
+                            <td class="text-right tabular nowrap" style="font-weight:800; color:#9a5b38;">${formatTR(appState.dietQty[i], 1)}</td>
+                        </tr>
+                    `).join('');
+                }
+
+                async function copySummaryScreenshot() {
+                    const statusEl = document.getElementById('copy-status');
+                    const captureArea = document.getElementById('summary-capture-area');
+
+                    if (!window.html2canvas || !captureArea) {
+                        statusEl.textContent = 'Ekran görüntüsü aracı yüklenemedi.';
+                        return;
+                    }
+                    statusEl.textContent = 'Hazırlanıyor...';
+                    try {
+                        const canvas = await window.html2canvas(captureArea, {
+                            scale: 2,
+                            backgroundColor: '#ffffff',
+                            useCORS: true
+                        });
+
+                        await new Promise((resolve, reject) => {
+                            canvas.toBlob((blob) => {
+                                if (!blob) {
+                                    reject(new Error('JPG oluşturulamadı.'));
+                                    return;
+                                }
+                                const objectUrl = URL.createObjectURL(blob);
+                                const a = document.createElement('a');
+                                a.href = objectUrl;
+                                a.download = 'program-ozeti.jpg';
+                                document.body.appendChild(a);
+                                a.click();
+                                a.remove();
+                                setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+                                statusEl.textContent = 'Ekran görüntüsü indirildi: program-ozeti.jpg';
+                                resolve();
+                            }, 'image/jpeg', 0.92);
+                        });
+                    } catch (err) {
+                        console.error(err);
+                        statusEl.textContent = 'Ekran görüntüsü alınırken bir hata oluştu.';
+                    }
+                }
                 // OLAY DİNLEYİCİLERİ
                 // =============================================================
                 [inputYas, inputCinsiyet, inputBoy, inputKilo, inputHedef].forEach((el) => {
@@ -1248,6 +1441,11 @@
                 document.getElementById('btn-p2-back').addEventListener('click', () => showPage(1));
                 document.getElementById('btn-p2-next').addEventListener('click', () => showPage(3));
                 document.getElementById('btn-p3-back').addEventListener('click', () => showPage(2));
+                document.getElementById('btn-to-page4').addEventListener('click', () => showPage(4));
+                document.getElementById('btn-p4-ex').addEventListener('click', () => showPage(2));
+                document.getElementById('btn-p4-diet').addEventListener('click', () => showPage(3));
+                document.getElementById('btn-p4-home').addEventListener('click', () => showPage(1));
+                document.getElementById('btn-copy-summary').addEventListener('click', copySummaryScreenshot);
 
                 // İlk yüklemede boş alanlarla hesaplamaları hazırla
                 calculatePage1();
