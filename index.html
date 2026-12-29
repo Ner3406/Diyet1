@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Hedefini Belirle: Diyet ve Egzersiz Programını Uygula</title>
+    <title>Hedefini Belirle - Diyet ve Egzersiz Programı</title>
     <style>
         /* =================================================================
            TEMEL SIFIRLAMA VE PASTEL TASARIM DEĞİŞKENLERİ
@@ -56,11 +56,11 @@
         }
 
         /* =================================================================
-           MOBİL ÖNCELİKLİ UYGULAMA ÇERÇEVESİ (MAX 420PX)
+           MOBİL ÖNCELİKLİ UYGULAMA ÇERÇEVESİ
         ================================================================== */
         .app-page {
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             border-radius: var(--radius-xl);
             box-shadow: var(--shadow-shell);
             border: 1px solid rgba(255, 255, 255, 0.85);
@@ -73,22 +73,19 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
-        /* Sayfa 1: Buzlu Mavi Pastel */
         .bg-page-1 {
             background: linear-gradient(180deg, #dff1fb 0%, #eff7fc 55%, #f6fbfe 100%);
         }
 
-        /* Sayfa 2: Pastel Nane -> Sıcak Şeftali/Krem */
         .bg-page-2 {
             background: linear-gradient(180deg, #dff3ea 0%, #eff6f0 48%, #f9ece1 100%);
         }
 
-        /* Sayfa 3: Sıcak Krem/Şeftali -> Pastel Nane */
         .bg-page-3 {
             background: linear-gradient(180deg, #fdf1e4 0%, #f9efe7 50%, #e7f4ee 100%);
         }
 
-        /* Başlıklar */
+        /* Başlık Alanı */
         .page-header {
             padding: 22px 20px 14px;
             text-align: left;
@@ -127,7 +124,7 @@
         }
 
         .card-title {
-            font-size: 13px;
+            font-size: 13.5px;
             font-weight: 700;
             color: #1e293b;
             display: flex;
@@ -159,9 +156,13 @@
             min-width: 0;
         }
 
+        .field-full {
+            grid-column: 1 / -1;
+        }
+
         .field label {
             display: block;
-            font-size: 11px;
+            font-size: 11.5px;
             font-weight: 600;
             color: var(--text-muted);
             margin-bottom: 4px;
@@ -173,7 +174,7 @@
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: var(--radius-md);
-            padding: 9px 10px;
+            padding: 10px;
             font-size: 14px;
             font-weight: 700;
             color: var(--text-main);
@@ -190,24 +191,24 @@
         }
 
         .input-inline {
-            width: 96px;
+            width: 104px;
             text-align: center;
-            padding: 7px 8px;
+            padding: 8px;
         }
 
         /* Bilgi Satırları */
+        .stat-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
         .stat-row {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
             font-size: 12.5px;
-        }
-
-        .stat-stack {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
         }
 
         .stat-label {
@@ -257,7 +258,7 @@
         /* Vurgulu Özet Kutuları */
         .highlight-row {
             margin-top: 10px;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border-radius: var(--radius-md);
             display: flex;
             align-items: center;
@@ -268,7 +269,6 @@
 
         .highlight-blue { background: #e8f4fb; color: #0f5c78; }
         .highlight-mint { background: #e6f5ee; color: #145a46; }
-        .highlight-warm { background: #fdf3e7; color: #7c4a2d; }
 
         .highlight-row strong {
             font-weight: 800;
@@ -276,15 +276,6 @@
         }
 
         /* Butonlar */
-        .cta-note {
-            text-align: center;
-            font-size: 11.5px;
-            font-weight: 600;
-            color: var(--text-muted);
-            line-height: 1.35;
-            padding: 2px 6px;
-        }
-
         .btn {
             border: none;
             border-radius: 12px;
@@ -312,11 +303,8 @@
 
         .btn-pill {
             border-radius: 999px;
-            padding: 10px 8px;
-            font-size: 11.5px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            padding: 11px 10px;
+            font-size: 12.5px;
         }
 
         .btn-teal {
@@ -328,18 +316,8 @@
         .btn-warm { background: var(--warm-btn); }
         .btn-warm:hover { background: var(--warm-btn-dark); }
 
-        .btn-sky { background: var(--sky-btn); }
-        .btn-sky:hover { background: var(--sky-btn-dark); }
-
         .btn-stone { background: var(--stone-btn); }
         .btn-stone:hover { background: var(--stone-btn-dark); }
-
-        .btn-grid-3 {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 8px;
-            padding-top: 2px;
-        }
 
         .btn-grid-2 {
             display: grid;
@@ -379,9 +357,9 @@
         }
 
         tbody td {
-            padding: 8px 4px;
+            padding: 8px 3px;
             border-bottom: 1px solid #f1f5f9;
-            font-size: 11.2px;
+            font-size: 11px;
             vertical-align: middle;
             overflow-wrap: anywhere;
             word-break: break-word;
@@ -391,8 +369,8 @@
         tbody td:last-child { padding-right: 0; }
 
         tfoot td {
-            padding: 9px 4px;
-            font-size: 11.2px;
+            padding: 9px 3px;
+            font-size: 11.5px;
             font-weight: 800;
             border-top: 2px solid #e2e8f0;
             font-variant-numeric: tabular-nums;
@@ -408,12 +386,12 @@
 
         .ex-input {
             width: 100%;
-            max-width: 64px;
+            max-width: 58px;
             text-align: center;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 9px;
-            padding: 5px 4px;
+            padding: 6px 3px;
             font-size: 12px;
             font-weight: 700;
             color: var(--text-main);
@@ -427,206 +405,57 @@
             box-shadow: 0 0 0 2px rgba(24, 160, 133, 0.2);
         }
 
-        .modal-trigger {
-            background: #e6f6f2;
-            color: var(--teal-text);
-            border: 1px solid #b8e8dc;
-            border-radius: 999px;
-            padding: 2px 7px;
+        .met-chip {
+            display: inline-block;
             font-size: 9.5px;
             font-weight: 700;
-            cursor: pointer;
+            color: var(--teal-text);
+            background: #e6f6f2;
+            padding: 1px 6px;
+            border-radius: 999px;
             margin-top: 3px;
-            display: inline-flex;
-            align-items: center;
-            gap: 3px;
-            font-family: inherit;
         }
-
-        .modal-trigger:hover {
-            background: #d1f0e8;
-        }
-
-        /* Sayfa 3 Makro Çubukları */
-        .pill-badge {
-            padding: 4px 10px;
-            border-radius: 999px;
-            background: #fff7ed;
-            border: 1px solid #fed7aa;
-            font-size: 10.5px;
-            font-weight: 700;
-            color: #9a5b38;
-            white-space: nowrap;
-        }
-
-        .macro-item {
-            margin-top: 9px;
-        }
-
-        .macro-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            font-size: 11.5px;
-            margin-bottom: 4px;
-        }
-
-        .macro-track {
-            width: 100%;
-            height: 8px;
-            background: #f1f5f9;
-            border-radius: 999px;
-            overflow: hidden;
-        }
-
-        .macro-fill {
-            height: 100%;
-            border-radius: 999px;
-            transition: width 0.3s ease;
-        }
-
-        .fill-p { background: #18a085; }
-        .fill-k { background: #6f97bd; }
-        .fill-y { background: #b57c5e; }
-        .fill-kcal { background: #0f766e; }
-
-        .diff-ok { color: #059669; }
-        .diff-warn { color: #d97706; }
-        .diff-high { color: #e11d48; }
 
         .diet-total-row td {
             background: #fdf6ec;
             color: var(--text-main);
         }
 
-        .diet-target-row td {
-            border-top: 1px solid #f1f5f9;
-            color: var(--text-muted);
-            font-weight: 700;
-            padding-top: 6px;
-            padding-bottom: 4px;
-        }
-
-        .target-note {
-            font-size: 10.5px;
-            color: var(--text-soft);
-            margin-top: 6px;
-            line-height: 1.35;
-        }
-
-        .macro-summary-line {
-            margin-top: 10px;
-            padding-top: 8px;
-            border-top: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            font-size: 11px;
-        }
-
-        /* Modal */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 100;
-            background: rgba(15, 23, 42, 0.48);
-            backdrop-filter: blur(3px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-        }
-
-        .modal-card {
-            width: 100%;
-            max-width: 380px;
-            background: #ffffff;
-            border-radius: 22px;
-            box-shadow: 0 24px 48px rgba(15, 23, 42, 0.25);
-            overflow: hidden;
-        }
-
-        .modal-header {
-            background: #e6f5ee;
-            padding: 14px 16px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            border-bottom: 1px solid rgba(15, 118, 110, 0.12);
-        }
-
-        .modal-header h3 {
-            font-size: 14px;
-            font-weight: 800;
-            color: var(--text-main);
-        }
-
-        .modal-close-x {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            border: none;
-            background: #ffffff;
-            color: var(--text-muted);
-            font-size: 15px;
-            font-weight: 700;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .modal-body {
-            padding: 14px 16px 16px;
+        /* Sayfa 3 Sade Makro ve Enerji Kartı */
+        .macro-card-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
-        }
-
-        .workout-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        .workout-box {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 14px;
-            padding: 10px 8px;
-            text-align: center;
+        .macro-clean-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 13.5px;
         }
 
-        .workout-box p {
-            font-size: 11px;
+        .macro-clean-label {
             font-weight: 700;
             color: #1e293b;
-            margin-top: 4px;
         }
 
-        /* Toast Bildirimi */
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 120;
-            background: #0f172a;
-            color: #ffffff;
-            padding: 10px 16px;
-            border-radius: 999px;
-            font-size: 12px;
-            font-weight: 600;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.25);
-            white-space: nowrap;
+        .macro-clean-val {
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            font-size: 14px;
         }
+
+        .val-p { color: #0f766e; }
+        .val-k { color: #4f799f; }
+        .val-y { color: #9a5b38; }
+        .val-e { color: #0f766e; }
     </style>
 </head>
 <body>
 
     <!-- =================================================================
-         SAYFA 1: HEDEFİNİ BELİRLE
+         SAYFA 1: GİRİŞ / BİYOMETRİK BİLGİLER
     ================================================================== -->
     <div id="page1" class="app-page bg-page-1">
         <header class="page-header">
@@ -643,7 +472,7 @@
                             <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
                         </svg>
                     </span>
-                    <span>Bilgilerinizi giriniz:</span>
+                    <span>Biyometrik Bilgilerinizi Giriniz</span>
                 </div>
 
                 <div class="form-grid">
@@ -673,39 +502,36 @@
                 </div>
             </section>
 
-            <!-- VKİ -->
+            <!-- Vücut Kitle İndeksi -->
             <section class="card">
                 <div class="stat-row">
-                    <span style="font-weight:700; color:#1e293b;">Vücut Kitle İndeksiniz (VKİ) <span style="font-weight:500; color:#64748b;">(kg/m²)</span></span>
+                    <span style="font-weight:700; color:#1e293b;">Vücut Kitle İndeksiniz (VKİ)</span>
                     <span id="out-vki" class="vki-big">—</span>
                 </div>
                 <div id="vki-badge" class="badge hidden">
                     <span id="vki-badge-text"></span>
                 </div>
-            </section>
-
-            <!-- Normal Kilo Aralığı ve Hedef Kilo -->
-            <section class="card">
-                <div class="stat-row">
-                    <span class="stat-label" style="font-weight:600; color:#334155;">Normal Kilo Aralığınız:</span>
-                    <span id="out-normal-aralik" class="stat-val" style="font-weight:800;">—</span>
-                </div>
                 <div class="divider"></div>
                 <div class="stat-row">
-                    <label for="hedef" class="stat-label" style="font-weight:600; color:#334155;">Hedef Kilonuz (kg):</label>
-                    <input type="text" inputmode="decimal" id="hedef" class="input-ctrl input-inline" value="" placeholder="" autocomplete="off">
+                    <span class="stat-label" style="font-weight:600;">Normal Kilo Aralığınız</span>
+                    <span id="out-normal-aralik" class="stat-val">—</span>
+                </div>
+                <div class="divider"></div>
+                <div class="field">
+                    <label for="hedef">Hedef Kilo (kg)</label>
+                    <input type="text" inputmode="decimal" id="hedef" class="input-ctrl" value="" placeholder="" autocomplete="off">
                 </div>
             </section>
 
-            <!-- BMR & Hedef Özeti -->
+            <!-- Bazal Metabolizma Özeti -->
             <section class="card">
                 <div class="stat-stack">
                     <div class="stat-row">
-                        <span class="stat-label">Bazal Metabolizma Hızınız:</span>
-                        <span id="out-bmr" class="stat-val">—</span>
+                        <span class="stat-label" style="font-weight:700; color:#1e293b;">Bazal Metabolizma</span>
+                        <span id="out-bmr" class="stat-val" style="color:var(--teal-text);">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Günlük Hareketsiz Kalori İhtiyacınız:</span>
+                        <span class="stat-label">Günlük Hareketsiz Kalori İhtiyacı</span>
                         <span id="out-hareketsiz" class="stat-val">—</span>
                     </div>
                 </div>
@@ -714,34 +540,31 @@
 
                 <div class="stat-stack">
                     <div class="stat-row">
-                        <span class="stat-label">Kalori açığı:</span>
+                        <span class="stat-label">Günlük Kalori Açığı</span>
                         <span id="out-acik" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Günlük verilen kilo:</span>
+                        <span class="stat-label">Günlük Verilen Kilo</span>
                         <span id="out-gunluk-kilo" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Haftalık verilen kilo:</span>
+                        <span class="stat-label">Haftalık Verilen Kilo</span>
                         <span id="out-haftalik-kilo" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Hedefe ulaşma süresi:</span>
+                        <span class="stat-label">Hedefe Ulaşma Süresi</span>
                         <span id="out-hafta" class="stat-val">—</span>
                     </div>
                 </div>
 
                 <div class="highlight-row highlight-blue">
-                    <strong>Hedefe Ulaşma Tarihi</strong>
+                    <strong>Tahmini Hedef Tarihi</strong>
                     <strong id="out-tarih">—</strong>
                 </div>
             </section>
 
-            <p class="cta-note">
-                Daha hareketli bir hayat ve Egzersiz Programı ile hedefinize daha erken ulaşmak ister misiniz?
-            </p>
-            <button type="button" id="btn-devam" class="btn btn-teal btn-full">
-                DEVAM →
+            <button type="button" id="btn-to-page2" class="btn btn-teal btn-full">
+                Egzersiz programı →
             </button>
         </main>
     </div>
@@ -753,7 +576,7 @@
         <header class="page-header">
             <h1 class="page-title">Egzersiz programı</h1>
             <p class="page-subtitle">
-                Hedefinize ulaşmak seçeceğiniz sade bir programa düzenli uymakla mümkün olur.
+                Haftalık egzersiz sürelerinizi girerek günlük enerji harcamanızı hesaplayın.
             </p>
         </header>
 
@@ -761,30 +584,33 @@
             <!-- Egzersiz Tablosu -->
             <section class="card">
                 <h2 class="card-title" style="margin-bottom:10px;">
-                    Aşağıdaki sürelerde egzersizleri düzenli olarak yapmayı kabul ediyorum:
+                    Haftalık Egzersiz Planı
                 </h2>
                 <div class="table-wrap">
                     <table>
                         <thead>
                             <tr>
-                                <th style="width:50%;">Egzersiz</th>
-                                <th class="text-center" style="width:25%;">
-                                    Haftalık Süre
-                                    <small>(saat/hafta)</small>
+                                <th style="width:43%;">Egzersiz Türü</th>
+                                <th class="text-center" style="width:19%;">
+                                    Süre
+                                    <small>(sa/hafta)</small>
                                 </th>
-                                <th class="text-right" style="width:25%;">
+                                <th class="text-center" style="width:17%;">
+                                    Süre
+                                    <small>(sa/gün)</small>
+                                </th>
+                                <th class="text-right" style="width:21%;">
                                     Harcanan
                                     <small>(kcal/gün)</small>
                                 </th>
                             </tr>
                         </thead>
                         <tbody id="exercise-table-body">
-                            <!-- JS ile doldurulur -->
+                            <!-- JavaScript ile doldurulur -->
                         </tbody>
                         <tfoot>
                             <tr>
-                                <td>Egzersiz Toplamı</td>
-                                <td class="text-center nowrap"></td>
+                                <td colspan="3">Egzersiz Toplamı</td>
                                 <td id="ex-total-kcal" class="text-right nowrap" style="color:var(--teal-text);">0 kcal/gün</td>
                             </tr>
                         </tfoot>
@@ -796,42 +622,41 @@
             <section class="card">
                 <div class="stat-stack">
                     <div class="stat-row">
-                        <span class="stat-label">Diyetle alınan kalori:</span>
+                        <span class="stat-label">Bazal Metabolizma</span>
                         <span id="p2-diyet" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Toplam harcanan kalori:</span>
+                        <span class="stat-label">Toplam Harcanan (BMR + Egzersiz)</span>
                         <span id="p2-toplam-harcanan" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Kalori açığı:</span>
+                        <span class="stat-label">Günlük Açık</span>
                         <span id="p2-acik" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Günlük verilen kilo:</span>
+                        <span class="stat-label">Günlük Kilo Kaybı</span>
                         <span id="p2-gunluk-kilo" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Haftalık verilen kilo:</span>
+                        <span class="stat-label">Haftalık Kilo Kaybı</span>
                         <span id="p2-haftalik-kilo" class="stat-val">—</span>
                     </div>
                     <div class="stat-row">
-                        <span class="stat-label">Hedefe ulaşma süresi:</span>
+                        <span class="stat-label">Tahmini Hafta</span>
                         <span id="p2-hafta" class="stat-val">—</span>
                     </div>
                 </div>
 
                 <div class="highlight-row highlight-mint">
-                    <strong>Hedefe Ulaşma Tarihi</strong>
+                    <strong>Tahmini Tarih</strong>
                     <strong id="p2-tarih">—</strong>
                 </div>
             </section>
 
             <!-- Navigasyon -->
-            <div class="btn-grid-3">
-                <button type="button" id="btn-giris" class="btn btn-stone btn-pill">← Giriş</button>
-                <button type="button" id="btn-takvim" class="btn btn-sky btn-pill">Takvim Kaydet</button>
-                <button type="button" id="btn-diyet" class="btn btn-warm btn-pill">Diyet programı →</button>
+            <div class="btn-grid-2">
+                <button type="button" id="btn-p2-back" class="btn btn-stone btn-pill">← Geri</button>
+                <button type="button" id="btn-p2-next" class="btn btn-warm btn-pill">Diyet Programı →</button>
             </div>
         </main>
     </div>
@@ -842,7 +667,7 @@
     <div id="page3" class="app-page bg-page-3 hidden">
         <header class="page-header">
             <h1 class="page-title">Diyet Programı</h1>
-            <p class="page-subtitle">Günlük besin grupları ve dengeleme tablosu</p>
+            <p class="page-subtitle">Bazal metabolizma kalorisi dikkate alınarak hesaplanmış besin grupları.</p>
         </header>
 
         <main class="page-main">
@@ -856,181 +681,91 @@
                                 <th style="width:46%;">Besin Grubu</th>
                                 <th class="text-center" style="width:14%;">Adet</th>
                                 <th class="text-right" style="width:20%;">
-                                    Yiyecek Ağırlığı
+                                    Ağırlık
                                     <small>(g)</small>
                                 </th>
                                 <th class="text-right" style="width:20%;">
-                                    Kalori
+                                    Enerji
                                     <small>(kcal)</small>
                                 </th>
                             </tr>
                         </thead>
                         <tbody id="food-table-body">
-                            <!-- JS ile doldurulur -->
+                            <!-- JavaScript ile doldurulur -->
                         </tbody>
                         <tfoot id="food-table-foot">
-                            <!-- JS ile doldurulur -->
+                            <!-- JavaScript ile doldurulur -->
                         </tfoot>
                     </table>
                 </div>
             </section>
 
-            <!-- Kart 2: Makro ve Kalori Çubukları -->
+            <!-- Kart 2: Yalnızca Yeni Hesaplanan Makro ve Enerji Değerleri -->
             <section class="card">
-                <div class="macro-item" style="margin-top:0;">
-                    <div class="macro-head">
-                        <span style="font-weight:700; color:#1e293b;">Protein</span>
-                        <span id="macro-p-val" class="tabular" style="font-weight:700; color:#0f766e;">—</span>
+                <div class="macro-card-list">
+                    <div class="macro-clean-row">
+                        <span class="macro-clean-label">Protein</span>
+                        <span id="macro-p-val" class="macro-clean-val val-p">—</span>
                     </div>
-                    <div class="macro-track">
-                        <div id="macro-p-bar" class="macro-fill fill-p" style="width:0%;"></div>
+                    <div class="macro-clean-row">
+                        <span class="macro-clean-label">Karbonhidrat</span>
+                        <span id="macro-k-val" class="macro-clean-val val-k">—</span>
                     </div>
-                </div>
-
-                <div class="macro-item">
-                    <div class="macro-head">
-                        <span style="font-weight:700; color:#1e293b;">Karbonhidrat</span>
-                        <span id="macro-k-val" class="tabular" style="font-weight:700; color:#4f799f;">—</span>
+                    <div class="macro-clean-row">
+                        <span class="macro-clean-label">Yağ</span>
+                        <span id="macro-y-val" class="macro-clean-val val-y">—</span>
                     </div>
-                    <div class="macro-track">
-                        <div id="macro-k-bar" class="macro-fill fill-k" style="width:0%;"></div>
-                    </div>
-                </div>
-
-                <div class="macro-item">
-                    <div class="macro-head">
-                        <span style="font-weight:700; color:#1e293b;">Yağ</span>
-                        <span id="macro-y-val" class="tabular" style="font-weight:700; color:#9a5b38;">—</span>
-                    </div>
-                    <div class="macro-track">
-                        <div id="macro-y-bar" class="macro-fill fill-y" style="width:0%;"></div>
-                    </div>
-                </div>
-
-                <div class="macro-item">
-                    <div class="macro-head">
-                        <span style="font-weight:700; color:#1e293b;">Kalori</span>
-                        <span id="macro-kcal-val" class="tabular" style="font-weight:700; color:#0f766e;">—</span>
-                    </div>
-                    <div class="macro-track">
-                        <div id="macro-kcal-bar" class="macro-fill fill-kcal" style="width:0%;"></div>
+                    <div class="divider" style="margin:2px 0;"></div>
+                    <div class="macro-clean-row">
+                        <span class="macro-clean-label">Enerji</span>
+                        <span id="macro-kcal-val" class="macro-clean-val val-e">—</span>
                     </div>
                 </div>
             </section>
 
             <!-- Navigasyon -->
-            <div class="btn-grid-2">
-                <button type="button" id="btn-p3-to-p2" class="btn btn-teal btn-pill">← Egzersiz programı</button>
-                <button type="button" id="btn-p3-to-p1" class="btn btn-stone btn-pill">← Giriş</button>
-            </div>
+            <button type="button" id="btn-p3-back" class="btn btn-teal btn-full">
+                ← Egzersiz programı
+            </button>
         </main>
     </div>
-
-    <!-- =================================================================
-         SVG MODAL: TAM VÜCUT ANTRENMAN REHBERİ
-    ================================================================== -->
-    <div id="workout-modal" class="modal-overlay hidden">
-        <div id="workout-modal-card" class="modal-card">
-            <div class="modal-header">
-                <h3>Tam Vücut Antrenman Rehberi</h3>
-                <button type="button" id="btn-close-modal-x" class="modal-close-x" aria-label="Kapat">×</button>
-            </div>
-            <div class="modal-body">
-                <p style="font-size:12px; color:#475569; text-align:center;">
-                    Evde kolayca uygulayabileceğiniz temel hareketler:
-                </p>
-                <div class="workout-grid">
-                    <div class="workout-box">
-                        <svg viewBox="0 0 120 70" width="100%" height="56" fill="none" stroke="#18a085" stroke-width="3.5" stroke-linecap="round">
-                            <line x1="15" y1="58" x2="105" y2="58" stroke="#cbd5e1" stroke-width="2"/>
-                            <circle cx="90" cy="28" r="6" fill="#18a085"/>
-                            <line x1="84" y1="32" x2="35" y2="48"/>
-                            <line x1="76" y1="35" x2="76" y2="56"/>
-                            <line x1="35" y1="48" x2="22" y2="56"/>
-                        </svg>
-                        <p>Şınav (5 dk)</p>
-                    </div>
-                    <div class="workout-box">
-                        <svg viewBox="0 0 120 70" width="100%" height="56" fill="none" stroke="#0f766e" stroke-width="3.5" stroke-linecap="round">
-                            <line x1="20" y1="58" x2="100" y2="58" stroke="#cbd5e1" stroke-width="2"/>
-                            <circle cx="52" cy="18" r="6" fill="#0f766e"/>
-                            <line x1="52" y1="24" x2="48" y2="40"/>
-                            <line x1="48" y1="40" x2="66" y2="42"/>
-                            <line x1="66" y1="42" x2="62" y2="56"/>
-                            <line x1="50" y1="28" x2="74" y2="28"/>
-                        </svg>
-                        <p>Squat (5 dk)</p>
-                    </div>
-                    <div class="workout-box">
-                        <svg viewBox="0 0 120 70" width="100%" height="56" fill="none" stroke="#6f97bd" stroke-width="3.5" stroke-linecap="round">
-                            <line x1="15" y1="58" x2="105" y2="58" stroke="#cbd5e1" stroke-width="2"/>
-                            <circle cx="48" cy="24" r="6" fill="#6f97bd"/>
-                            <line x1="48" y1="30" x2="54" y2="48"/>
-                            <line x1="54" y1="48" x2="88" y2="52"/>
-                            <line x1="50" y1="36" x2="76" y2="36"/>
-                            <line x1="76" y1="36" x2="92" y2="36" stroke="#b57c5e" stroke-width="2.5"/>
-                        </svg>
-                        <p>Kürek Çekişi (5 dk)</p>
-                    </div>
-                    <div class="workout-box">
-                        <svg viewBox="0 0 120 70" width="100%" height="56" fill="none" stroke="#b57c5e" stroke-width="3.5" stroke-linecap="round">
-                            <line x1="15" y1="58" x2="105" y2="58" stroke="#cbd5e1" stroke-width="2"/>
-                            <circle cx="60" cy="22" r="6" fill="#b57c5e"/>
-                            <line x1="60" y1="28" x2="60" y2="44"/>
-                            <line x1="60" y1="44" x2="40" y2="56"/>
-                            <line x1="60" y1="44" x2="80" y2="56"/>
-                            <line x1="60" y1="32" x2="40" y2="18"/>
-                            <line x1="60" y1="32" x2="80" y2="18"/>
-                        </svg>
-                        <p>Esneme &amp; Kardiyo</p>
-                    </div>
-                </div>
-                <button type="button" id="btn-close-modal" class="btn btn-teal btn-full">Kapat</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- =================================================================
-         TOAST BİLDİRİMİ
-    ================================================================== -->
-    <div id="toast" class="toast hidden"></div>
 
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             try {
                 // =============================================================
-                // SABİTLER VE VERİLER
+                // SABİTLER VE VERİ TABLOLARI
                 // =============================================================
                 const EXERCISES = [
-                    { name: 'Hafif tempolu yürüyüş (2,7 km/sa)', met: 2.3, hasModal: false },
-                    { name: 'Normal yürüyüş (4 km/sa)', met: 3.0, hasModal: false },
-                    { name: 'Hafif ev işleri', met: 2.5, hasModal: false },
-                    { name: 'Zor ev işleri (örn. ütü)', met: 3.5, hasModal: false },
-                    { name: 'Tam vücut antrenmanı (30 dk)', met: 3.5, hasModal: true },
-                    { name: 'Bahçe işleri', met: 3.0, hasModal: false },
-                    { name: 'Merdiven çıkma', met: 5.0, hasModal: false },
-                    { name: 'Ağırlık kaldırma / Koşu', met: 6.0, hasModal: false }
+                    { name: 'Yürüyüş hafif tempolu (2,7 km/sa) (sa/hafta)*', met: 2.3 },
+                    { name: 'Hafif ev işleri (sa/hafta)', met: 2 },
+                    { name: 'Zor ev işleri (örn. ütü) (sa/hafta)', met: 3 },
+                    { name: "Tam vücut antrenmanı (5 dk'lık 6 adet 30 dk) (şınav, squat, kürek çekişi vd.) (sa/Hafta)*", met: 3.5 },
+                    { name: 'Bahçe işleri (saat/Hafta)*', met: 3.5 },
+                    { name: 'Normal yürüyüş temposu (4 km/sa) (sa/hafta)', met: 4 },
+                    { name: 'Merdiven çıkma (saat/Hafta)', met: 6.5 },
+                    { name: 'Koşu, ağırlık kaldırma (saat/Hafta)', met: 8 }
                 ];
 
                 const FOODS = [
-                    { name: 'Et (koyun but, yumurta, vd.) (1 yumurta büyüklüğünde 50 g)', unitW: 50, startQty: 7.0, p100: 17, c100: 0, f100: 10, kcal100: 200 },
-                    { name: 'Süt (peynir, yoğurt vd.) (1 çay bardağı 100 g)', unitW: 100, startQty: 1.5, p100: 15, c100: 8, f100: 10, kcal100: 160 },
-                    { name: 'Bakliyat (Mercimek, nohut, vd.) (1 çay bardağı 80 g)', unitW: 80, startQty: 2.5, p100: 25, c100: 42, f100: 1.5, kcal100: 322 },
-                    { name: 'Sebze (Biber, domates, vd.) (1 küçük patates 100 g)', unitW: 100, startQty: 2.5, p100: 1, c100: 2.5, f100: 0.2, kcal100: 25 },
-                    { name: 'Tahıl (Buğday, arpa vd.) (1 çay bardağı 80 g)', unitW: 80, startQty: 0.5, p100: 9, c100: 50, f100: 3.2, kcal100: 276 },
-                    { name: 'Meyve (Elma, armut vd.) (1 Elma büyüklüğünde 100 g)', unitW: 100, startQty: 1.0, p100: 0.5, c100: 15, f100: 0.2, kcal100: 70 },
-                    { name: 'Yağ (Zeytinyağı, kuyruk y. vd.) (1 tatlı kaşığı 5 g)', unitW: 5, startQty: 1.0, p100: 1, c100: 0, f100: 95, kcal100: 850 }
+                    { name: 'Et (koyun but, yumurta, vd.) (1 yumurta büyüklüğünde 50 g)', unitW: 50, startQty: 5.0, minQty: 0.5, p100: 17, c100: 0, f100: 10, kcal100: 200 },
+                    { name: 'Süt (peynir, yoğurt vd.) (1 çay bardağı 100 g)', unitW: 100, startQty: 1.5, minQty: 0.5, p100: 15, c100: 8, f100: 10, kcal100: 160 },
+                    { name: 'Bakliyat (Mercimek, nohut, vd.) (1 çay bardağı 80 g)', unitW: 80, startQty: 1.5, minQty: 0.5, p100: 25, c100: 42, f100: 1.5, kcal100: 322 },
+                    { name: 'Sebze (Biber, domates, vd.) (1 küçük patates 100 g)', unitW: 100, startQty: 2.0, minQty: 0.5, p100: 1, c100: 2.5, f100: 0.2, kcal100: 25 },
+                    { name: 'Tahıl (Buğday, arpa vd.) (1 çay bardağı 80 g)', unitW: 80, startQty: 0.5, minQty: 0.5, p100: 9, c100: 50, f100: 3.2, kcal100: 276 },
+                    { name: 'Meyve (Elma, armut vd.) (1 Elma büyüklüğünde 100 g)', unitW: 100, startQty: 1.0, minQty: 1.0, p100: 0.5, c100: 15, f100: 0.2, kcal100: 70 },
+                    { name: 'Yağ (Zeytinyağı, kuyruk y. vd.) (1 tatlı kaşığı 5 g)', unitW: 5, startQty: 1.0, minQty: 1.0, p100: 1, c100: 0, f100: 95, kcal100: 850 }
                 ];
 
-                const DEFAULT_BMR = 1327;
-                const DEFAULT_WEIGHT_KG = 73;
+                const DEFAULT_WEIGHT_KG = 70;
+                const DEFAULT_BMR = 1400;
                 const MACRO_COEFF = {
                     pro: 1.5,
                     carb: 1.5,
                     fat: 0.7
                 };
 
-                // Uygulama durumu
+                // Uygulama Durumu
                 const appState = {
                     yas: NaN,
                     cinsiyet: '',
@@ -1043,7 +778,9 @@
                     dietQty: FOODS.map((f) => f.startQty)
                 };
 
-                // DOM Referansları
+                // =============================================================
+                // DOM REFERANSLARI
+                // =============================================================
                 const page1 = document.getElementById('page1');
                 const page2 = document.getElementById('page2');
                 const page3 = document.getElementById('page3');
@@ -1081,18 +818,9 @@
                 const foodTableFoot = document.getElementById('food-table-foot');
 
                 const macroPVal = document.getElementById('macro-p-val');
-                const macroPBar = document.getElementById('macro-p-bar');
                 const macroKVal = document.getElementById('macro-k-val');
-                const macroKBar = document.getElementById('macro-k-bar');
                 const macroYVal = document.getElementById('macro-y-val');
-                const macroYBar = document.getElementById('macro-y-bar');
                 const macroKcalVal = document.getElementById('macro-kcal-val');
-                const macroKcalBar = document.getElementById('macro-kcal-bar');
-
-                const modal = document.getElementById('workout-modal');
-                const modalCard = document.getElementById('workout-modal-card');
-                const toast = document.getElementById('toast');
-                let toastTimer = null;
 
                 // =============================================================
                 // YARDIMCI FONKSİYONLAR
@@ -1129,49 +857,30 @@
                     return today;
                 }
 
-                function showToast(message) {
-                    toast.textContent = message;
-                    toast.classList.remove('hidden');
-                    if (toastTimer) clearTimeout(toastTimer);
-                    toastTimer = setTimeout(() => {
-                        toast.classList.add('hidden');
-                    }, 3000);
-                }
-
-                function getDietTargets(targetKcal) {
-                    const hasWeight = !Number.isNaN(appState.kilo) && appState.kilo > 0;
-                    const weightKg = hasWeight ? appState.kilo : DEFAULT_WEIGHT_KG;
-                    return {
-                        kcal: targetKcal,
-                        pro: weightKg * MACRO_COEFF.pro,
-                        carb: weightKg * MACRO_COEFF.carb,
-                        fat: weightKg * MACRO_COEFF.fat,
-                        weightKg,
-                        isDefaultWeight: !hasWeight
-                    };
+                function getActiveDietCalories() {
+                    if (!Number.isNaN(appState.bmrRaw) && appState.bmrRaw > 0) {
+                        return appState.bmrRaw;
+                    }
+                    return DEFAULT_BMR;
                 }
 
                 // =============================================================
                 // SAYFA 2 TABLOSUNU OLUŞTUR
                 // =============================================================
                 function buildExerciseTable() {
-                    exTableBody.innerHTML = EXERCISES.map((ex, idx) => {
-                        const modalBtn = ex.hasModal
-                            ? `<div><button type="button" id="btn-open-modal" class="modal-trigger">Rehberi Gör</button></div>`
-                            : '';
-                        return `
-                            <tr>
-                                <td style="font-weight:500; color:#334155;">
-                                    ${ex.name}
-                                    ${modalBtn}
-                                </td>
-                                <td class="text-center">
-                                    <input type="text" inputmode="decimal" data-ex-index="${idx}" class="ex-input" value="" placeholder="" autocomplete="off">
-                                </td>
-                                <td id="ex-kcal-${idx}" class="text-right tabular nowrap" style="font-weight:700; color:#0f172a;">—</td>
-                            </tr>
-                        `;
-                    }).join('');
+                    exTableBody.innerHTML = EXERCISES.map((ex, idx) => `
+                        <tr>
+                            <td style="font-weight:500; color:#334155;">
+                                <div>${ex.name}</div>
+                                <span class="met-chip">MET: ${formatTR(ex.met, ex.met % 1 === 0 ? 0 : 1)}</span>
+                            </td>
+                            <td class="text-center">
+                                <input type="text" inputmode="decimal" data-ex-index="${idx}" class="ex-input" value="" placeholder="0" autocomplete="off">
+                            </td>
+                            <td id="ex-daily-hr-${idx}" class="text-center tabular nowrap" style="color:#475569; font-weight:600;">—</td>
+                            <td id="ex-kcal-${idx}" class="text-right tabular nowrap" style="font-weight:700; color:#0f172a;">—</td>
+                        </tr>
+                    `).join('');
                 }
 
                 buildExerciseTable();
@@ -1191,11 +900,7 @@
                         calculatePage2();
                         page2.classList.remove('hidden');
                     } else if (pageNumber === 3) {
-                        if (!Number.isNaN(appState.bmrRaw) && appState.bmrRaw > 0) {
-                            appState.dietTargetKcal = Math.round(appState.bmrRaw);
-                        } else {
-                            appState.dietTargetKcal = DEFAULT_BMR;
-                        }
+                        appState.dietTargetKcal = Math.round(getActiveDietCalories());
                         optimizeDiet(appState.dietTargetKcal);
                         page3.classList.remove('hidden');
                     }
@@ -1203,7 +908,7 @@
                 }
 
                 // =============================================================
-                // SAYFA 1: HESAPLAMALAR (REVİZE HARRIS-BENEDICT & VKİ)
+                // SAYFA 1: BİYOMETRİK VE EXCEL BMR HESAPLAMALARI
                 // =============================================================
                 function calculatePage1() {
                     const yas = parseNum(inputYas.value);
@@ -1253,7 +958,7 @@
                         vkiBadge.className = 'badge hidden';
                     }
 
-                    // Revised Harris-Benedict BMR & Hareketsiz TDEE
+                    // Excel BMR Formülü
                     const hasCore =
                         !Number.isNaN(yas) && yas > 0 &&
                         (cinsiyet === 'k' || cinsiyet === 'e') &&
@@ -1262,11 +967,12 @@
 
                     if (hasCore) {
                         const bmr = cinsiyet === 'k'
-                            ? 447.593 + (9.247 * kilo) + (3.098 * boy) - (4.330 * yas)
-                            : 88.362 + (13.397 * kilo) + (4.799 * boy) - (5.677 * yas);
+                            ? 447.6 + (9.2 * kilo) + (3.1 * boy) - (4.3 * yas)
+                            : 88.36 + (13.4 * kilo) + (4.8 * boy) - (5.7 * yas);
 
                         const sedentary = bmr * 1.125;
-                        const deficit = Math.max(0, sedentary - bmr);
+                        const diyetKcal = bmr;
+                        const deficit = Math.max(0, sedentary - diyetKcal);
                         const dailyLossG = deficit / 7.7;
                         const weeklyLossKg = (dailyLossG * 7) / 1000;
 
@@ -1303,36 +1009,44 @@
                 }
 
                 // =============================================================
-                // SAYFA 2: EGZERSİZ HESAPLAMALARI (MET)
+                // SAYFA 2: EGZERSİZ HESAPLAMALARI (EXCEL MET FORMÜLÜ)
                 // =============================================================
                 function calculatePage2() {
-                    const hasWeight = !Number.isNaN(appState.kilo) && appState.kilo > 0;
+                    const hasBmr = !Number.isNaN(appState.bmrRaw) && appState.bmrRaw > 0;
                     let totalExKcal = 0;
 
                     exInputs.forEach((inp) => {
                         const idx = Number(inp.getAttribute('data-ex-index'));
-                        const hours = parseNum(inp.value);
-                        const cell = document.getElementById(`ex-kcal-${idx}`);
+                        const weeklyHours = parseNum(inp.value);
+                        const hrCell = document.getElementById(`ex-daily-hr-${idx}`);
+                        const kcalCell = document.getElementById(`ex-kcal-${idx}`);
 
-                        if (hasWeight && !Number.isNaN(hours) && hours > 0) {
-                            const dailyKcal = (hours / 7) * EXERCISES[idx].met * appState.kilo;
-                            totalExKcal += dailyKcal;
-                            if (cell) cell.textContent = `${formatIntTR(dailyKcal)} kcal`;
+                        if (!Number.isNaN(weeklyHours) && weeklyHours > 0) {
+                            const dailyHours = weeklyHours / 7;
+                            if (hrCell) hrCell.textContent = formatTR(dailyHours, 2);
+
+                            if (hasBmr) {
+                                // Excel formülü: ((BMR / 24) * MET * weeklyHours) / 7
+                                const dailyKcal = ((appState.bmrRaw / 24) * EXERCISES[idx].met * weeklyHours) / 7;
+                                totalExKcal += dailyKcal;
+                                if (kcalCell) kcalCell.textContent = `${formatIntTR(dailyKcal)} kcal`;
+                            } else {
+                                if (kcalCell) kcalCell.textContent = '—';
+                            }
                         } else {
-                            if (cell) cell.textContent = '—';
+                            if (hrCell) hrCell.textContent = '—';
+                            if (kcalCell) kcalCell.textContent = '—';
                         }
                     });
 
                     exTotalKcalEl.textContent = `${formatIntTR(totalExKcal)} kcal/gün`;
 
-                    const diyetAlinan = (!Number.isNaN(appState.bmrRaw) && appState.bmrRaw > 0)
-                        ? appState.bmrRaw
-                        : DEFAULT_BMR;
-                    p2Diyet.textContent = `${formatIntTR(diyetAlinan)} kcal/gün`;
+                    const bazalKalori = getActiveDietCalories();
+                    p2Diyet.textContent = `${formatIntTR(bazalKalori)} kcal/gün`;
 
-                    if (!Number.isNaN(appState.sedentaryRaw) && appState.sedentaryRaw > 0) {
-                        const totalBurn = appState.sedentaryRaw + totalExKcal;
-                        const deficit = Math.max(0, totalBurn - diyetAlinan);
+                    if (hasBmr) {
+                        const totalBurn = appState.bmrRaw + totalExKcal;
+                        const deficit = Math.max(0, totalBurn - bazalKalori);
                         const dailyLossG = deficit / 7.7;
                         const weeklyLossKg = (dailyLossG * 7) / 1000;
 
@@ -1360,8 +1074,20 @@
                 }
 
                 // =============================================================
-                // SAYFA 3: DİYET OPTİMİZASYON MOTORU (0,1 ADIM + ÇİFTLİ TAKAS)
+                // SAYFA 3: DİYET OPTİMİZASYON MOTORU (0,1 ADIM)
                 // =============================================================
+                function getDietTargets(targetKcal) {
+                    const weightKg = (!Number.isNaN(appState.kilo) && appState.kilo > 0)
+                        ? appState.kilo
+                        : DEFAULT_WEIGHT_KG;
+                    return {
+                        kcal: targetKcal,
+                        pro: weightKg * MACRO_COEFF.pro,
+                        carb: weightKg * MACRO_COEFF.carb,
+                        fat: weightKg * MACRO_COEFF.fat
+                    };
+                }
+
                 function getDietTotals(qtyList) {
                     let pro = 0;
                     let carb = 0;
@@ -1403,23 +1129,23 @@
 
                 function optimizeDiet(targetKcal) {
                     const targets = getDietTargets(targetKcal);
-                    const qty = FOODS.map((f) => f.startQty);
+                    const qty = FOODS.map((f) => Math.max(f.startQty, f.minQty));
                     let bestScore = scoreDiet(qty, targets);
                     const step = 0.1;
-                    const minQty = 0.5;
                     const maxQty = 15.0;
                     const round1 = (v) => Math.round(v * 10) / 10;
 
-                    for (let iter = 0; iter < 1000; iter++) {
+                    for (let iter = 0; iter < 800; iter++) {
                         let improved = false;
                         let bestMove = null;
                         let candidateScore = bestScore;
 
                         // Tekli adım (+/- 0.1)
                         for (let i = 0; i < FOODS.length; i++) {
+                            const minAllowed = FOODS[i].minQty;
                             for (const delta of [step, -step]) {
                                 const nextVal = round1(qty[i] + delta);
-                                if (nextVal < minQty || nextVal > maxQty) continue;
+                                if (nextVal < minAllowed || nextVal > maxQty) continue;
 
                                 const trial = qty.slice();
                                 trial[i] = nextVal;
@@ -1440,7 +1166,7 @@
                             for (let j = 0; j < FOODS.length; j++) {
                                 if (i === j) continue;
                                 const downVal = round1(qty[j] - step);
-                                if (downVal < minQty) continue;
+                                if (downVal < FOODS[j].minQty) continue;
 
                                 const trial = qty.slice();
                                 trial[i] = upVal;
@@ -1469,26 +1195,7 @@
                     renderPage3();
                 }
 
-                function formatDiffBadge(diff, unit) {
-                    const rounded = Math.round(diff * 10) / 10;
-                    const sign = rounded > 0 ? '+' : '';
-                    const absDiff = Math.abs(rounded);
-                    let cls = 'diff-ok';
-
-                    if (unit === 'kcal') {
-                        if (absDiff > 50) cls = 'diff-high';
-                        else if (absDiff > 20) cls = 'diff-warn';
-                    } else {
-                        if (absDiff > 15) cls = 'diff-high';
-                        else if (absDiff > 6) cls = 'diff-warn';
-                    }
-                    const txt = unit === 'kcal' ? formatIntTR(rounded) : formatTR(rounded, 1);
-                    return `<span class="${cls}">(${sign}${txt} ${unit})</span>`;
-                }
-
                 function renderPage3() {
-                    const targetKcal = appState.dietTargetKcal;
-                    const targets = getDietTargets(targetKcal);
                     const totals = getDietTotals(appState.dietQty);
 
                     foodTableBody.innerHTML = FOODS.map((f, i) => {
@@ -1509,34 +1216,16 @@
                         <tr class="diet-total-row">
                             <td>Toplam</td>
                             <td class="text-center">—</td>
-                            <td class="text-right">—</td>
+                            <td class="text-right nowrap">${formatIntTR(totals.weight)} g</td>
                             <td class="text-right nowrap" style="color:#9a5b38;">${formatIntTR(totals.kcal)} kcal</td>
-                        </tr>
-                        <tr class="diet-target-row">
-                            <td>Bazal Metabolizma</td>
-                            <td class="text-center">—</td>
-                            <td class="text-right">—</td>
-                            <td class="text-right nowrap" style="color:#0f766e;">${formatIntTR(targets.kcal)} kcal</td>
                         </tr>
                     `;
 
-                    // Makro ve Kalori Çubuklarını Güncelle
-                    const pPct = Math.min(100, Math.max(0, (totals.pro / Math.max(targets.pro, 1)) * 100));
-                    const kPct = Math.min(100, Math.max(0, (totals.carb / Math.max(targets.carb, 1)) * 100));
-                    const yPct = Math.min(100, Math.max(0, (totals.fat / Math.max(targets.fat, 1)) * 100));
-                    const kcalPct = Math.min(100, Math.max(0, (totals.kcal / Math.max(targets.kcal, 1)) * 100));
-
-                    if (macroPVal) macroPVal.innerHTML = `${formatTR(totals.pro, 1)} / ${formatTR(targets.pro, 1)} g ${formatDiffBadge(totals.pro - targets.pro, 'g')}`;
-                    if (macroPBar) macroPBar.style.width = `${pPct}%`;
-
-                    if (macroKVal) macroKVal.innerHTML = `${formatTR(totals.carb, 1)} / ${formatTR(targets.carb, 1)} g ${formatDiffBadge(totals.carb - targets.carb, 'g')}`;
-                    if (macroKBar) macroKBar.style.width = `${kPct}%`;
-
-                    if (macroYVal) macroYVal.innerHTML = `${formatTR(totals.fat, 1)} / ${formatTR(targets.fat, 1)} g ${formatDiffBadge(totals.fat - targets.fat, 'g')}`;
-                    if (macroYBar) macroYBar.style.width = `${yPct}%`;
-
-                    if (macroKcalVal) macroKcalVal.innerHTML = `${formatIntTR(totals.kcal)} / ${formatIntTR(targets.kcal)} kcal ${formatDiffBadge(totals.kcal - targets.kcal, 'kcal')}`;
-                    if (macroKcalBar) macroKcalBar.style.width = `${kcalPct}%`;
+                    // Yalnızca yeni hesaplanan değerler
+                    macroPVal.textContent = `${formatTR(totals.pro, 1)} g`;
+                    macroKVal.textContent = `${formatTR(totals.carb, 1)} g`;
+                    macroYVal.textContent = `${formatTR(totals.fat, 1)} g`;
+                    macroKcalVal.textContent = `${formatIntTR(totals.kcal)} kcal`;
                 }
 
                 // =============================================================
@@ -1552,30 +1241,16 @@
                     el.addEventListener('change', calculatePage2);
                 });
 
-                document.getElementById('btn-devam').addEventListener('click', () => {
+                document.getElementById('btn-to-page2').addEventListener('click', () => {
                     calculatePage1();
                     showPage(2);
                 });
+                document.getElementById('btn-p2-back').addEventListener('click', () => showPage(1));
+                document.getElementById('btn-p2-next').addEventListener('click', () => showPage(3));
+                document.getElementById('btn-p3-back').addEventListener('click', () => showPage(2));
 
-                document.getElementById('btn-giris').addEventListener('click', () => showPage(1));
-                document.getElementById('btn-diyet').addEventListener('click', () => showPage(3));
-                document.getElementById('btn-p3-to-p2').addEventListener('click', () => showPage(2));
-                document.getElementById('btn-p3-to-p1').addEventListener('click', () => showPage(1));
-
-                document.getElementById('btn-takvim').addEventListener('click', () => {
-                    showToast('Takvim kaydedildi (simülasyon).');
-                });
-
-                const btnOpenModal = document.getElementById('btn-open-modal');
-                if (btnOpenModal) {
-                    btnOpenModal.addEventListener('click', () => modal.classList.remove('hidden'));
-                }
-                document.getElementById('btn-close-modal').addEventListener('click', () => modal.classList.add('hidden'));
-                document.getElementById('btn-close-modal-x').addEventListener('click', () => modal.classList.add('hidden'));
-                modal.addEventListener('click', () => modal.classList.add('hidden'));
-                modalCard.addEventListener('click', (e) => e.stopPropagation());
-
-                // Başlangıçta Sayfa 3 optimizerini varsayılan 1327 kcal ile hazırla
+                // İlk yüklemede boş alanlarla hesaplamaları hazırla
+                calculatePage1();
                 optimizeDiet(DEFAULT_BMR);
             } catch (err) {
                 console.error('Uygulama başlatma hatası:', err);
