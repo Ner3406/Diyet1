@@ -1462,6 +1462,15 @@
                 console.error('Uygulama başlatma hatası:', err);
             }
         });
+
+document.getElementById('btn-close-app').addEventListener('click', () => {
+    window.close();
+    setTimeout(() => {
+        document.body.innerHTML = '<div style="padding:40px; text-align:center; font-family:sans-serif; color:#334155;"><h2>Program kapatıldı</h2><p style="margin-top:8px;">Bu sekmeyi kapatabilirsiniz.</p></div>';
+    }, 150);
+});
+
+        
     </script>
 </body>
 </html>
